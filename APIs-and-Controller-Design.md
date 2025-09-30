@@ -54,6 +54,3 @@ This document outlines the initial API design and controller logic for our appli
 - Backend uses YOLOv8 SDK for vision tasks, OpenWeather for weather, LangChain for agentic AI, and Claude API—all abstracted behind backend endpoints.
 
 ***
-
-## Engine Architecture
-<img width="1157" height="723" alt="image" src="https://github.com/user-attachments/assets/58177a72-5005-4815-980f-bf608d6016c5" />
