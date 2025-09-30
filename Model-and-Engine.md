@@ -37,12 +37,12 @@
 
 ---
 
-## 🎨 Outfit Suggestion Engine
+## Outfit Suggestion Engine
 - **Implementation:** Python module to format structured prompts  
 - **Integration:** Calls Claude/OpenAI APIs, receives JSON/text suggestions  
 
 ---
 
-## 🤖 AI General Feedback
+## AI General Feedback
 - **Implementation:** Upload user image + context metadata → LLM feedback  
 - **Integration:** Optional external CV pipeline for style matching  
