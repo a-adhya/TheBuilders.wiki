@@ -18,7 +18,7 @@ Our engine architecture serves as the **core middleware** between the frontend i
 - Stores user wardrobe data (clothing attributes, clean/dirty status).  
 - Stores metadata for uploaded images (S3 URLs, CV labels).  
 - Provides CRUD operations (create, read, update, delete).  
-- **Technology:** PostgreSQL (tentative), AWS S3 for image storage.  
+- **Technology:** PostgreSQL (tentative), Google Cloud Platform for image storage.  
 
 ---
 
@@ -83,7 +83,7 @@ Our engine architecture serves as the **core middleware** between the frontend i
 ## Third-Party SDKs and Tools
 
 - **YOLOv8** – Computer vision for clothing detection and labeling.  
-- **AWS S3** – Cloud storage for user-uploaded images.  
+- **GCP** – Cloud storage for user-uploaded images.  
 - **OpenWeatherMap API** – Provides real-time weather conditions.  
 - **Google Calendar API** – Retrieves user’s schedule.  
 - **iOS CoreLocation SDK** – Accesses user’s current location.  
