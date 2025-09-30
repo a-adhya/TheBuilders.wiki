@@ -63,3 +63,29 @@ Our engine architecture serves as the **core middleware** between the frontend i
   POST /api/user/login             # Log in user (OAuth/Email)
   GET /api/user/settings           # Get/update user settings
 
+
+## Data and Control Flow
+
+1. **Wardrobe Management**  
+   - User adds clothing via form → Controller → Database stores item.  
+
+2. **Image Upload and Labeling**  
+   - User uploads image → Controller → CV module processes → Labels returned and stored in Database.  
+
+3. **Outfit Recommendation**  
+   - User requests recommendation → Controller pulls wardrobe data from Database → Agentic AI adds weather/location/events → Claude API generates outfit → Controller sends result back to frontend.  
+
+4. **Feedback on Outfit**  
+   - User uploads outfit photo → Controller forwards to Claude → Claude provides feedback → Controller returns response to frontend.  
+
+---
+
+## Third-Party SDKs and Tools
+
+- **YOLOv8** – Computer vision for clothing detection and labeling.  
+- **AWS S3** – Cloud storage for user-uploaded images.  
+- **OpenWeatherMap API** – Provides real-time weather conditions.  
+- **Google Calendar API** – Retrieves user’s schedule.  
+- **iOS CoreLocation SDK** – Accesses user’s current location.  
+- **Claude API (Anthropic)** – Large language model for outfit recommendations and feedback.  
+
