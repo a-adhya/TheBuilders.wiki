@@ -4,44 +4,58 @@
 # Engine Architecture
 <img width="723" height="448" alt="Screenshot 2025-09-30 at 6 04 08 PM" src="https://github.com/user-attachments/assets/fd43e280-824c-4f88-8d1d-aa888723a83e" />
 
-## Wardrobe Manager
-- **Implementation:** Flask/FastAPI backend, MongoDB schema for clothing items  
-- **Integration:** APIs exposed for CRUD operations  
+# 🧩 Model and Engine Architecture
+
+## Overview
+
+Our engine architecture serves as the **core middleware** between the frontend interface and backend logic. It manages user wardrobe data, processes clothing images via computer vision (CV), integrates contextual information through Agentic AI (e.g., weather, calendar events, location), and communicates with a large language model (**Claude API**) to generate outfit recommendations and provide feedback.
+
+This modular design allows us to **decouple system components**, so each service (Database, CV, Agentic AI, LLM interaction) can be independently updated or replaced without disrupting the rest of the system.
 
 ---
 
-## Image Storage
-- **Implementation:** AWS S3 with presigned upload/download URLs  
-- **Integration:** Links stored in DB  
+## 🔹 Engine Components
+
+### 1. Database Layer
+- Stores user wardrobe data (clothing attributes, clean/dirty status).  
+- Stores metadata for uploaded images (S3 URLs, CV labels).  
+- Provides CRUD operations (create, read, update, delete).  
+- **Technology:** PostgreSQL (tentative), AWS S3 for image storage.  
 
 ---
 
-## CV Processing
-- **Implementation:** YOLOv8 pre-trained + fine-tuned on clothing datasets  
-- **Integration:** Runs inference, stores tags/labels in DB  
+### 2. Image Processing / Computer Vision Module
+- Handles preprocessing of uploaded images.  
+- Uses **YOLOv8** to detect and classify clothing items.  
+- Writes labeled results back into the Database.  
+- **Future extension:** Full-closet image analysis (extract items from a single photo).  
 
 ---
 
-## Clean/Dirty State Tracker
-- **Implementation:** Boolean/enum field in DB updated after outfits marked *worn*  
+### 3. Agentic AI Module
+- Retrieves contextual data that influences outfit recommendations.  
+- Integrates with:  
+  - **OpenWeatherMap API** → Real-time weather.  
+  - **iOS CoreLocation SDK** → User location.  
+  - **Google Calendar API** → Daily events.  
+- Packages contextual info for LLM requests.  
 
 ---
 
-## Agentic AI Orchestrator
-- **Implementation:** Middleware service that queries:
-  - Weather API  
-  - Location SDK  
-  - Google Calendar API  
-- **Integration:** Collects context, attaches to LLM prompt  
+### 4. LLM Interaction (Claude API)
+- Generates personalized outfit recommendations using:  
+  - Wardrobe data (Database + CV labels).  
+  - Contextual data (weather, location, events).  
+- Provides textual feedback on user-submitted outfit images.  
+- **Technology:** Anthropic Claude API.  
 
 ---
 
-## Outfit Suggestion Engine
-- **Implementation:** Python module to format structured prompts  
-- **Integration:** Calls Claude/OpenAI APIs, receives JSON/text suggestions  
+### 5. Controller / API Layer
+- RESTful API endpoints for frontend ↔ engine communication.  
+- Example routes:  
+  ```http
+  POST /api/clothes           # Add new clothing items
+  POST /api/upload            # Upload image to S3
+  POST /api/outfit/recommend  # Generate outfit suggestion
 
----
-
-## AI General Feedback
-- **Implementation:** Upload user image + context metadata → LLM feedback  
-- **Integration:** Optional external CV pipeline for style matching  
