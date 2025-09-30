@@ -57,12 +57,6 @@ This document outlines the initial API design and controller logic for our appli
 
 ***
 
-## Security Note
-
-- **All frontend-backend communication uses HTTPS** for encryption and security. No unencrypted HTTP is allowed.
-
-***
-
 ## Controllers and OS/SDK Integration
 
 - The iOS frontend interacts with **PhotoKit**, **File System**, and **CoreLocation** using SwiftUI wrappers for image management and location tagging.
