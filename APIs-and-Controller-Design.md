@@ -233,21 +233,28 @@ A **clothing item** object has the following structure:
 
 - **Endpoint:** `/api/ai/claude`
 - **Method:** POST
-- **Description:** Calls Claude for summarization and natural language generation.
+- **Description:** Calls Claude for outfit feedback.
 - **Example Request:**
   ```
   {
-    "prompt": "Summarize my formal outfits.",
+    "prompt": "provide feedback on this outfit in the image. You can add suggestions given this wardrobe",
     "meta": {
-      "user_id": "5",
-      "filter": "tag=formal"
+      "image": <binary blob>,
+      "wardrobe": [
+        {
+          "item_id": "acc01",
+          "type": "accessory",
+          "name": "watch",
+          //... etc.
+        }
+      ],
     }
   }
   ```
 - **Example Response:**
   ```
   {
-    "response": "Your formal outfits include navy blazers, gray slacks, and brown loafers.",
+    "response": "This outfit looks okay, but it would benefit from more colorful shoes. Perhaps use your red high heels!",
     "meta": {"token_usage": 21}
   }
   ```
