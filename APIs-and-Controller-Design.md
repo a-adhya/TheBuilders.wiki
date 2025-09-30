@@ -2,7 +2,7 @@ This document outlines the initial API design and controller logic for our appli
 
 ## Architecture Overview
 
-- **Architecture:** We use a **monolithic** architecture, meaning the backend engine, computer vision (CV), and agentic AI modules all run together as a single process. This makes deployment and development simpler but tightly couples all server features.
+- **Architecture:** We use a **monolithic** architecture, meaning the backend engine, computer vision (CV), and agentic AI modules all run together as a single backend service. This makes deployment and development simpler but tightly couples all server features.
 - **Frontend:** Apple iOS app (SwiftUI) communicates with the backend engine using **HTTPS** for secure, encrypted data transfer.
 - **Backend:** Centralized handler manages CV (YOLOv8 SDK), Agentic AI (LangChain), OpenWeather, Claude API, S3 bucket, and database.
 
