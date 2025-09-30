@@ -9,5 +9,3 @@ MJ: I did work
 Philip: I did work
 
 Yan: I did work
-
-Vishnu: I did work
