@@ -53,7 +53,13 @@ Our engine architecture serves as the **core middleware** between the frontend i
 - RESTful API endpoints for frontend ↔ engine communication.  
 - Example routes:  
   ```http
-  POST /api/clothes           # Add new clothing items
-  POST /api/upload            # Upload image to S3
-  POST /api/outfit/recommend  # Generate outfit suggestion
+  POST /api/image/upload           # Add new clothing items
+  POST /api/image/process            # Upload image to S3
+  GET /api/image/url  # Generate outfit suggestion
+  GET /weather/query  # Generate outfit suggestion
+  POST /cv/detect  # Generate outfit suggestion
+  POST /api/ai/agent
+  POST /api/ai/claude
+  POST /api/user/login
+  GET /api/user/settings
 
