@@ -1,56 +1,328 @@
+# APIs and Controller Design
+
 This document outlines the initial API design and controller logic for our application, referencing the system architecture diagram.
 
 ## Architecture Overview
 
-- **Architecture:** We use a **monolithic** architecture, meaning the backend engine, computer vision (CV), and agentic AI modules all run together as a single backend service. This makes deployment and development simpler but tightly couples all server features.
-- **Frontend:** Apple iOS app (SwiftUI) communicates with the backend engine using **HTTPS** for secure, encrypted data transfer.
-- **Backend:** Centralized handler manages CV (YOLOv8 SDK), Agentic AI (LangChain), OpenWeather, Claude API, S3 bucket, and database.
-
-## API Design
-
-### 1. Image Upload & Processing APIs
-
-| Endpoint                                 | Method | Description                                         | Example Request                              | Example Response                                       |
-|-------------------------------------------|--------|-----------------------------------------------------|-----------------------------------------------|--------------------------------------------------------|
-| `/api/image/upload`                       | POST   | Upload image from frontend (iOS)                    | `{ "image": <blob>, "meta": {...} }`         | `{ "status": "success", "id": "xyz" }`                 |
-| `/api/image/process`                      | POST   | Process uploaded image via YOLOv8 CV engine         | `{ "image_id": "xyz" }`                      | `{ "detections": [...] }`                              |
-| `/api/image/url`                          | GET    | Retrieve processed image URL (stored in S3)         | `{ "image_id": "xyz" }`                      | `{ "url": "https://s3........"}`                       |
-
-#### iOS Integration
-- Uses **PhotoKit**, local **File System**, and **CoreLocation** to select, cache, and annotate images before uploading via HTTPS.
+- **Architecture:** Monolithic backend—CV/YOLOv8, agentic AI, Claude, weather data, S3, and database are all integrated into a single application.
+- **Frontend:** Apple iOS (SwiftUI) communicates with backend via **HTTPS**.
+- **Backend:** Centralized handler manages image data, item database, weather, CV detection, AI, and storage.
 
 ***
 
-### 2. Data and Weather APIs
+## JSON Schema: Clothing Item
 
-| Endpoint                  | Method | Description                        | Example Request                      | Example Response                       |
-|---------------------------|--------|------------------------------------|--------------------------------------|----------------------------------------|
-| `/api/weather/query`      | GET    | Gets weather data for coordinates  | `{ "lat": 42.2, "lon": -83.7 }`      | `{ "weather": {...} }`                 |
-| `/api/cv/detect`          | POST   | Runs YOLOv8 object detection       | `{ "image": <blob> }`                | `{ "results": [...] }`                 |
+A **clothing item** object has the following structure:
+
+```
+{
+  "item_id": "abc123",
+  "type": "top",              // Example: "top", "bottom", "shoes", "accessory"
+  "name": "navy blue blazer",
+  "size": "M",
+  "color": "navy blue",
+  "brand": "Express",
+  "material": "cotton/wool",
+  "image_url": "https://s3.amazonaws.com/bucket/blazer.jpg",
+  "tags": ["formal", "business"],
+  "added_by": "user_id",
+  "created_at": "2025-09-30T18:34:00Z"
+}
+```
+
+***
+
+## API Design
+
+### 1. Image/CV Processing API (merged)
+
+- **Endpoint:** `/api/image/cvdetect`
+- **Method:** POST
+- **Description:** Upload an image and run object (clothing) detection in a single step.
+- **Example Request:**
+  ```
+  {
+    "image": <binary blob>,
+    "meta": {
+      "user_id": "5",
+      "timestamp": "2025-09-30T18:34:00Z",
+      "location": {"lat": 42.2, "lon": -83.7},
+      "description": "Closet snapshot"
+    }
+  }
+  ```
+- **Example Response:**
+  ```
+  {
+    "status": "success",
+    "image_id": "img987",
+    "items_detected": [
+      {
+        "item_id": "top01",
+        "type": "top",
+        "name": "white t shirt",
+        "size": "L",
+        "color": "white",
+        "brand": "Uniqlo",
+        "material": "cotton",
+        "image_url": "https://s3.amazonaws.com/bucket/tshirt.jpg",
+        "tags": ["casual"],
+        "added_by": "5",
+        "created_at": "2025-09-30T18:34:00Z"
+      },
+      {
+        "item_id": "bottom01",
+        "type": "bottom",
+        "name": "blue jeans",
+        "size": "32",
+        "color": "blue",
+        "brand": "Levi's",
+        "material": "denim",
+        "image_url": "https://s3.amazonaws.com/bucket/jeans.jpg",
+        "tags": ["casual"],
+        "added_by": "5",
+        "created_at": "2025-09-30T18:34:00Z"
+      }
+    ]
+  }
+  ```
+- **Response Codes:**
+  - `200` – Success
+  - `400` – Bad image or missing meta
+  - `500` – Detection/Server error
+
+*(Insert diagram showing frontend sends image to backend, backend calls CV/YOLO, detected clothing items returned)*
+
+***
+
+### 2. Clothing Item APIs
+
+**Post Clothing Item**
+
+- **Endpoint:** `/api/item/post`
+- **Method:** POST
+- **Description:** Add a new clothing item to user's wardrobe.
+- **Example Request:**
+  ```
+  {
+    "item": {
+      "type": "shoes",
+      "name": "brown loafers",
+      "size": "10",
+      "color": "brown",
+      "brand": "Cole Haan",
+      "material": "leather",
+      "image_url": "https://s3.amazonaws.com/bucket/loafers.jpg",
+      "tags": ["business", "casual"],
+      "added_by": "user_id",
+      "created_at": "2025-09-30T18:36:00Z"
+    }
+  }
+  ```
+- **Example Response:**
+  ```
+  {
+    "status": "success",
+    "item_id": "shoe04"
+  }
+  ```
+- **Response Codes:**
+  - `200` – Success
+  - `400` – Bad item or missing fields
+  - `500` – Server error
+
+*(Insert diagram: frontend posts item to backend, backend stores to database and/or S3)*
+
+***
+
+**Get Clothing Items**
+
+- **Endpoint:** `/api/item/get`
+- **Method:** GET
+- **Description:** Retrieve clothing items (optionally filtered by user, tag, item type).
+- **Example Request:**  
+  `GET /api/item/get?user_id=5&type=top`
+- **Example Response:**
+  ```
+  {
+    "items": [
+      {
+        "item_id": "top01",
+        "type": "top",
+        "name": "white t shirt",
+        "size": "L",
+        "color": "white",
+        "brand": "Uniqlo",
+        "material": "cotton",
+        "image_url": "https://s3.amazonaws.com/bucket/tshirt.jpg",
+        "tags": ["casual"],
+        "added_by": "5",
+        "created_at": "2025-09-30T18:34:00Z"
+      }
+    ]
+  }
+  ```
+- **Response Codes:**
+  - `200` – Success
+  - `404` – No items found
+  - `401` – Unauthorized
+
+*(Insert diagram: backend queries database with filters, returns items to frontend)*
 
 ***
 
 ### 3. Agentic AI & Claude APIs
 
-| Endpoint                  | Method | Description                               | Example Request                             | Example Response                          |
-|---------------------------|--------|-------------------------------------------|---------------------------------------------|--------------------------------------------|
-| `/api/ai/agent`           | POST   | Runs agentic reasoning via LangChain      | `{ "query": "...", "context": {...} }`      | `{ "answer": "...", "steps": [...] }`      |
-| `/api/ai/claude`          | POST   | Calls Claude API endpoint                 | `{ "prompt": "...", "meta": {...} }`        | `{ "response": "...", "meta": {...} }`     |
+**Agentic AI (LangChain) – Get Outfit**
+
+- **Endpoint:** `/api/ai/agent`
+- **Method:** POST
+- **Description:** Returns AI-suggested outfit using clothing item objects.
+- **Example Request:**
+  ```
+  {
+    "query": "What should I wear for a business casual meeting in cloudy weather?",
+    "context": {
+      "weather": {"temperature": 64, "conditions": "Cloudy"},
+      "wardrobe": [{
+        "item_id": "top01", "type": "top", "name": "white t shirt", ... // JSON as above
+      }, {
+        "item_id": "shoe04", "type": "shoes", "name": "brown loafers", ...
+      }]
+    }
+  }
+  ```
+- **Example Response:**
+  ```
+  {
+    "outfit": {
+      "top": {
+        "item_id": "blazer08",
+        "type": "top",
+        "name": "navy blue blazer",
+        "size": "M",
+        "color": "navy blue",
+        "brand": "Express",
+        //... etc (see clothing item schema above)
+      },
+      "bottom": {
+        "item_id": "slack03",
+        "type": "bottom",
+        "name": "gray slacks",
+        //... etc.
+      },
+      "shoes": {
+        "item_id": "shoe04",
+        "type": "shoes",
+        "name": "brown loafers",
+        //... etc.
+      },
+      "accessories": [
+        {
+          "item_id": "acc01",
+          "type": "accessory",
+          "name": "watch",
+          //... etc.
+        }
+      ]
+    }
+  }
+  ```
+- **Response Codes:**
+  - `200` – Success
+  - `400` – Invalid query/context data
+  - `500` – AI error
+
+*(Insert diagram: frontend posts context to backend, backend agentic AI selects items and returns full outfit)*
+
+***
+
+**Claude API Endpoint**
+
+- **Endpoint:** `/api/ai/claude`
+- **Method:** POST
+- **Description:** Calls Claude for summarization and natural language generation.
+- **Example Request:**
+  ```
+  {
+    "prompt": "Summarize my formal outfits.",
+    "meta": {
+      "user_id": "5",
+      "filter": "tag=formal"
+    }
+  }
+  ```
+- **Example Response:**
+  ```
+  {
+    "response": "Your formal outfits include navy blazers, gray slacks, and brown loafers.",
+    "meta": {"token_usage": 21}
+  }
+  ```
+- **Response Codes:**
+  - `200` – Success
+  - `400` – Bad prompt/meta
+  - `500` – Claude error
+
+*(Insert diagram: backend sends prompt and filtered wardrobe items to Claude, returns summary)*
 
 ***
 
 ### 4. User APIs
 
-| Endpoint                  | Method | Description                      | Example Request                    | Example Response                |
-|---------------------------|--------|----------------------------------|------------------------------------|---------------------------------|
-| `/api/user/login`         | POST   | Log in user (OAuth/Email)        | `{ "email": "...", ... }`          | `{ "token": "...", ...}`        |
-| `/api/user/settings`      | GET    | Get/update user settings         | `{ "user_id": 5 }`                 | `{ "settings": {...} }`         |
+**User Login**
+
+- **Endpoint:** `/api/user/login`
+- **Method:** POST
+- **Description:** Log in user, returns JWT or session token.
+- **Example Request:**
+  ```
+  {
+    "email": "test@domain.com",
+    "password": "securePassword123"
+  }
+  ```
+- **Example Response:**
+  ```
+  {
+    "token": "jwt_abc123",
+    "expires_in": 3600
+  }
+  ```
+- **Response Codes:**
+  - `200` – Success
+  - `401` – Invalid credentials
+  - `500` – Server error
+
+***
+
+**User Settings**
+
+- **Endpoint:** `/api/user/settings`
+- **Method:** GET
+- **Description:** Get/update settings.
+- **Example Request:**  
+  `GET /api/user/settings?user_id=5`
+- **Example Response:**
+  ```
+  {
+    "settings": {
+      "preferred_temperatures": [60, 75],
+      "formal_favorites": true,
+      "notification_opt_out": false
+    }
+  }
+  ```
+- **Response Codes:**
+  - `200` – Success
+  - `401` – Unauthorized
+  - `404` – User not found
 
 ***
 
 ## Controllers and OS/SDK Integration
 
 - The iOS frontend interacts with **PhotoKit**, **File System**, and **CoreLocation** using SwiftUI wrappers for image management and location tagging.
-- Backend uses YOLOv8 SDK for vision tasks, OpenWeather for weather, LangChain for agentic AI, and Claude API—all abstracted behind backend endpoints.
+- Backend integrates YOLOv8, LangChain, Claude API, weather, item DB, and S3—all behind backend API endpoints.
 
 ***
