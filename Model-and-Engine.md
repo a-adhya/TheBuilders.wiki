@@ -53,13 +53,13 @@ Our engine architecture serves as the **core middleware** between the frontend i
 - RESTful API endpoints for frontend ↔ engine communication.  
 - Example routes:  
   ```http
-  POST /api/image/upload           # Add new clothing items
-  POST /api/image/process            # Upload image to S3
-  GET /api/image/url  # Generate outfit suggestion
-  GET /weather/query  # Generate outfit suggestion
-  POST /cv/detect  # Generate outfit suggestion
-  POST /api/ai/agent
-  POST /api/ai/claude
-  POST /api/user/login
-  GET /api/user/settings
+  POST /api/image/upload           # Upload image from frontend (iOS)
+  POST /api/image/process            # Process uploaded image via YOLOv8 CV engine
+  GET /api/image/url         # Retrieve processed image URL (stored in S3)
+  GET /weather/query  # Gets weather data for coordinates
+  POST /cv/detect    # Runs YOLOv8 object detection
+  POST /api/ai/agent    # Runs agentic reasoning via LangChain
+  POST /api/ai/claude   #Calls Claude API endpoint  
+  POST /api/user/login      #Log in user (OAuth/Email)
+  GET /api/user/settings     #Get/update user settings
 
