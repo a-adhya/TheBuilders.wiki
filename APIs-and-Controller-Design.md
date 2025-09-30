@@ -91,8 +91,6 @@ A **clothing item** object has the following structure:
   - `400` – Bad image or missing meta
   - `500` – Detection/Server error
 
-*(Insert diagram showing frontend sends image to backend, backend calls CV/YOLO, detected clothing items returned)*
-
 ***
 
 ### 2. Clothing Item APIs
@@ -131,8 +129,6 @@ A **clothing item** object has the following structure:
   - `400` – Bad item or missing fields
   - `500` – Server error
 
-*(Insert diagram: frontend posts item to backend, backend stores to database and/or S3)*
-
 ***
 
 **Get Clothing Items**
@@ -166,8 +162,6 @@ A **clothing item** object has the following structure:
   - `200` – Success
   - `404` – No items found
   - `401` – Unauthorized
-
-*(Insert diagram: backend queries database with filters, returns items to frontend)*
 
 ***
 
@@ -233,8 +227,6 @@ A **clothing item** object has the following structure:
   - `400` – Invalid query/context data
   - `500` – AI error
 
-*(Insert diagram: frontend posts context to backend, backend agentic AI selects items and returns full outfit)*
-
 ***
 
 **Claude API Endpoint**
@@ -263,8 +255,6 @@ A **clothing item** object has the following structure:
   - `200` – Success
   - `400` – Bad prompt/meta
   - `500` – Claude error
-
-*(Insert diagram: backend sends prompt and filtered wardrobe items to Claude, returns summary)*
 
 ***
 
