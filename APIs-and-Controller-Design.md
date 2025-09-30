@@ -39,16 +39,7 @@ This document outlines the initial API design and controller logic for our appli
 
 ***
 
-### 4. Data Persistence APIs
-
-| Endpoint                  | Method | Description                                 | Example Request                                | Example Response                       |
-|---------------------------|--------|---------------------------------------------|------------------------------------------------|----------------------------------------|
-| `/api/db/save`            | POST   | Stores user session/data in database        | `{ "user_id": 5, "data": {...} }`              | `{ "status": "ok", "db_id": 55 }`      |
-| `/api/db/query`           | GET    | Retrieve historical user results/sessions   | `{ "user_id": 5 }`                             | `{ "history": [...] }`                 |
-
-***
-
-### 5. User APIs
+### 4. User APIs
 
 | Endpoint                  | Method | Description                      | Example Request                    | Example Response                |
 |---------------------------|--------|----------------------------------|------------------------------------|---------------------------------|
