@@ -19,13 +19,10 @@ A **clothing item** object has the following structure:
   "item_id": "abc123",
   "type": "top",              // Example: "top", "bottom", "shoes", "accessory"
   "name": "navy blue blazer",
-  "size": "M",
   "color": "navy blue",
-  "brand": "Express",
   "material": "cotton/wool",
   "image_url": "https://s3.amazonaws.com/bucket/blazer.jpg",
   "tags": ["formal", "business"],
-  "added_by": "user_id",
   "created_at": "2025-09-30T18:34:00Z"
 }
 ```
@@ -34,7 +31,7 @@ A **clothing item** object has the following structure:
 
 ## API Design
 
-### 1. Image/CV Processing API (merged)
+### 1. Image/CV Processing API
 
 - **Endpoint:** `/api/image/cvdetect`
 - **Method:** POST
@@ -42,48 +39,14 @@ A **clothing item** object has the following structure:
 - **Example Request:**
   ```
   {
-    "image": <binary blob>,
-    "meta": {
-      "user_id": "5",
-      "timestamp": "2025-09-30T18:34:00Z",
-      "location": {"lat": 42.2, "lon": -83.7},
-      "description": "Closet snapshot"
-    }
+    "image": <binary blob>
   }
   ```
 - **Example Response:**
   ```
   {
     "status": "success",
-    "image_id": "img987",
-    "items_detected": [
-      {
-        "item_id": "top01",
-        "type": "top",
-        "name": "white t shirt",
-        "size": "L",
-        "color": "white",
-        "brand": "Uniqlo",
-        "material": "cotton",
-        "image_url": "https://s3.amazonaws.com/bucket/tshirt.jpg",
-        "tags": ["casual"],
-        "added_by": "5",
-        "created_at": "2025-09-30T18:34:00Z"
-      },
-      {
-        "item_id": "bottom01",
-        "type": "bottom",
-        "name": "blue jeans",
-        "size": "32",
-        "color": "blue",
-        "brand": "Levi's",
-        "material": "denim",
-        "image_url": "https://s3.amazonaws.com/bucket/jeans.jpg",
-        "tags": ["casual"],
-        "added_by": "5",
-        "created_at": "2025-09-30T18:34:00Z"
-      }
-    ]
+    "item_detected": <clothing object>
   }
   ```
 - **Response Codes:**
@@ -103,18 +66,7 @@ A **clothing item** object has the following structure:
 - **Example Request:**
   ```
   {
-    "item": {
-      "type": "shoes",
-      "name": "brown loafers",
-      "size": "10",
-      "color": "brown",
-      "brand": "Cole Haan",
-      "material": "leather",
-      "image_url": "https://s3.amazonaws.com/bucket/loafers.jpg",
-      "tags": ["business", "casual"],
-      "added_by": "user_id",
-      "created_at": "2025-09-30T18:36:00Z"
-    }
+    "item": <clothing object>
   }
   ```
 - **Example Response:**
@@ -142,19 +94,8 @@ A **clothing item** object has the following structure:
   ```
   {
     "items": [
-      {
-        "item_id": "top01",
-        "type": "top",
-        "name": "white t shirt",
-        "size": "L",
-        "color": "white",
-        "brand": "Uniqlo",
-        "material": "cotton",
-        "image_url": "https://s3.amazonaws.com/bucket/tshirt.jpg",
-        "tags": ["casual"],
-        "added_by": "5",
-        "created_at": "2025-09-30T18:34:00Z"
-      }
+      <clothing object>,
+      ...
     ]
   }
   ```
@@ -178,11 +119,7 @@ A **clothing item** object has the following structure:
     "query": "What should I wear for a business casual meeting in cloudy weather?",
     "context": {
       "weather": {"temperature": 64, "conditions": "Cloudy"},
-      "wardrobe": [{
-        "item_id": "top01", "type": "top", "name": "white t shirt", ... // JSON as above
-      }, {
-        "item_id": "shoe04", "type": "shoes", "name": "brown loafers", ...
-      }]
+      "wardrobe": [<clothing object>, ...]
     }
   }
   ```
@@ -190,35 +127,10 @@ A **clothing item** object has the following structure:
   ```
   {
     "outfit": {
-      "top": {
-        "item_id": "blazer08",
-        "type": "top",
-        "name": "navy blue blazer",
-        "size": "M",
-        "color": "navy blue",
-        "brand": "Express",
-        //... etc (see clothing item schema above)
-      },
-      "bottom": {
-        "item_id": "slack03",
-        "type": "bottom",
-        "name": "gray slacks",
-        //... etc.
-      },
-      "shoes": {
-        "item_id": "shoe04",
-        "type": "shoes",
-        "name": "brown loafers",
-        //... etc.
-      },
-      "accessories": [
-        {
-          "item_id": "acc01",
-          "type": "accessory",
-          "name": "watch",
-          //... etc.
-        }
-      ]
+      "top": <clothing object>,
+      "bottom": <clothing object>,
+      "shoes": <clothing object>,
+      "accessories": [<clothing object>, ...]
     }
   }
   ```
@@ -233,13 +145,13 @@ A **clothing item** object has the following structure:
 
 - **Endpoint:** `/api/ai/claude`
 - **Method:** POST
-- **Description:** Calls Claude for outfit feedback.
+- **Description:** Calls Claude for outfit feedback. 
 - **Example Request:**
   ```
   {
     "prompt": "provide feedback on this outfit in the image. You can add suggestions given this wardrobe",
     "meta": {
-      "image": <binary blob>,
+      "image": <binary blob>, 
       "wardrobe": [
         {
           "item_id": "acc01",
@@ -290,30 +202,6 @@ A **clothing item** object has the following structure:
   - `200` – Success
   - `401` – Invalid credentials
   - `500` – Server error
-
-***
-
-**User Settings**
-
-- **Endpoint:** `/api/user/settings`
-- **Method:** GET
-- **Description:** Get/update settings.
-- **Example Request:**  
-  `GET /api/user/settings?user_id=5`
-- **Example Response:**
-  ```
-  {
-    "settings": {
-      "preferred_temperatures": [60, 75],
-      "formal_favorites": true,
-      "notification_opt_out": false
-    }
-  }
-  ```
-- **Response Codes:**
-  - `200` – Success
-  - `401` – Unauthorized
-  - `404` – User not found
 
 ***
 
