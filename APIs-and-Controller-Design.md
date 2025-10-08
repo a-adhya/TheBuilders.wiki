@@ -16,14 +16,14 @@ A **clothing item** object has the following structure:
 
 ```
 {
-  "item_id": "abc123",
-  "type": "top",              // Example: "top", "bottom", "shoes", "accessory"
+  "item_id": 123,
+  "type": 0,              // Example: 0 = "top", 1 = "bottom", 2 = "shoes", 3 = "accessory"
   "name": "navy blue blazer",
-  "color": "navy blue",
+  "color": 0xffffff,
   "material": "cotton/wool",
   "image_url": "https://s3.amazonaws.com/bucket/blazer.jpg",
   "tags": ["formal", "business"],
-  "created_at": "2025-09-30T18:34:00Z",
+  "created_at": 2025-09-30T18:34:00Z,
   "owner": "jareddiaz123"
 }
 ```
