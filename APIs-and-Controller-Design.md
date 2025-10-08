@@ -23,7 +23,8 @@ A **clothing item** object has the following structure:
   "material": "cotton/wool",
   "image_url": "https://s3.amazonaws.com/bucket/blazer.jpg",
   "tags": ["formal", "business"],
-  "created_at": "2025-09-30T18:34:00Z"
+  "created_at": "2025-09-30T18:34:00Z",
+  "owner": "jareddiaz123"
 }
 ```
 
@@ -131,7 +132,8 @@ A **clothing item** object has the following structure:
       "bottom": <clothing object>,
       "shoes": <clothing object>,
       "accessories": [<clothing object>, ...]
-    }
+    },
+    "text: "Here is an outfit that will impress your boss while keeping you warm in the cold today"
   }
   ```
 - **Response Codes:**
