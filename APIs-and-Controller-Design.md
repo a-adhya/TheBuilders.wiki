@@ -105,18 +105,24 @@ A **clothing item** object has the following structure:
   - `404` – No items found
   - `401` – Unauthorized
 
-**Edit the laudry Laundry**
+**Edit Clothing Item**
+(Also used for doing laundry)
 
 - **Endpoint:** `/api/item/patch`
-- **Method:** POST
-- **Description:** Send an item of clothing to laundry.
+- **Method:** PATCH
+- **Description:** Updates a clothing item.
 - **Example Request:**  
   ```
   {
-    "is_dirty": <boolean>
+    <clothing object>
   }
   ```
-- **Example Response:** `HTTP/1.1 204 No Content`
+- **Example Response:** 
+ ```
+  {
+    <clothing object>
+  }
+  ```
 - **Response Codes:**
   - `200` – Success
   - `404` – No items found
