@@ -105,6 +105,29 @@ A **clothing item** object has the following structure:
   - `404` – No items found
   - `401` – Unauthorized
 
+**Edit the laudry Laundry**
+
+- **Endpoint:** `/api/item/patch`
+- **Method:** POST
+- **Description:** Send an item of clothing to laundry.
+- **Example Request:**  
+  ```
+  {
+    "is_dirty": <boolean>
+  }
+  ```
+- **Example Response:**
+  ```
+  {
+    "status": "success",
+    "is_dirty": <boolean>
+  }
+  ```
+- **Response Codes:**
+  - `200` – Success
+  - `404` – No items found
+  - `401` – Unauthorized
+
 ***
 
 ### 3. Agentic AI & Claude APIs
