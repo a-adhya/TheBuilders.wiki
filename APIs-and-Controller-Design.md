@@ -116,13 +116,7 @@ A **clothing item** object has the following structure:
     "is_dirty": <boolean>
   }
   ```
-- **Example Response:**
-  ```
-  {
-    "status": "success",
-    "is_dirty": <boolean>
-  }
-  ```
+- **Example Response:** `HTTP/1.1 204 No Content`
 - **Response Codes:**
   - `200` – Success
   - `404` – No items found
