@@ -94,6 +94,26 @@ Retrieve garments for a specific user.
 }
 ```
 
+### Delete Garment
+`DELETE /garments/{garment_id}`
+
+Delete a garment in the user's wardrobe. Returns the garment that was deleted.
+
+**Response:** `200 Created`
+```json
+{
+    "id": int,
+    "owner": int,
+    "category": string,
+    "material": string,
+    "color": string,
+    "name": string,
+    "image_url": string,
+    "dirty": boolean,
+    "created_at": string
+}
+```
+
 ### Generate Outfit
 `POST /generate/{user_id}`
 
