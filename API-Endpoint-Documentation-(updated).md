@@ -128,6 +128,42 @@ Generate an outfit from user's wardrobe items.
 }
 ```
 
+### Chat with Fashion Expert  
+`POST /chat`
+
+Get expert fashion advice from a chatbot powered by Anthropic Claude, with full conversation context.
+
+**Request Body:**  
+A conversation history as a list of message objects. Each message must include a `role` (`"user"` or `"assistant"`) and a `content` string.
+
+```json
+{
+    "messages": [
+        {"role": "user", "content": "What should I wear to a wedding?"},
+        {"role": "assistant", "content": "Let me help you with wedding attire."},
+        {"role": "user", "content": "It's an outdoor wedding."}
+    ]
+}
+```
+
+**System Prompt:**  
+Always set to:  
+`You are a fashion expert tasked with providing expert fashion advice.`
+
+**Response:** `200 OK`  
+Returns the assistant's reply as a string.
+
+```json
+{
+    "response": "For an outdoor wedding, I recommend a light linen suit or a flowy dress in pastel colors."
+}
+```
+
+**Error Responses:**
+- `400` Bad Request: `messages` missing or not a list
+- `500` Internal Server Error: Unexpected error or no text returned from Claude
+
+
 ## Enums
 
 ### Category
