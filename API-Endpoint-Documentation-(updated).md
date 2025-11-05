@@ -9,7 +9,7 @@ REST API for managing garments and generating outfits.
 ## Endpoints
 
 ### Create Garment
-`POST /create_garment`
+`POST /garments`
 
 Create a new garment in the user's wardrobe.
 
@@ -42,7 +42,7 @@ Create a new garment in the user's wardrobe.
 ```
 
 ### Update Garment
-`PATCH /garments/{id}`
+`PATCH /garments/{garment_id}`
 
 Update an existing garment's properties.
 
@@ -67,7 +67,7 @@ Returns updated garment object
 - `500` Internal Server Error
 
 ### Get Wardrobe
-`GET /api/item/get`
+`GET /garments/{user_id}`
 
 Retrieve garments for a specific user.
 
@@ -95,7 +95,7 @@ Retrieve garments for a specific user.
 ```
 
 ### Generate Outfit
-`POST /generate_outfit`
+`POST /generate/{user_id}`
 
 Generate an outfit from user's wardrobe items.
 
