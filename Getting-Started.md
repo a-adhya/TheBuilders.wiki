@@ -16,12 +16,13 @@ The front-end is implemented in **Swift** for iOS, leveraging the following Appl
 
 ## Back-End
 
-### Libraries
-The backend makes use of the following third party libraries:
+### Dependencies
+The backend depends on the following third party libraries:
 
-1.[FastAPI](https://fastapi.tiangolo.com/)
+1. [FastAPI](https://fastapi.tiangolo.com/) - Python web framework for building APIs
 
-2.[UVICorn](https://uvicorn.dev/)
+2. [UVICorn](https://uvicorn.dev/) - An ASGI web server implementation
+
 
 ### Running the backend
 
