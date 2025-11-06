@@ -16,8 +16,6 @@ The front-end is implemented in **Swift** for iOS, leveraging the following Appl
 
 ## Back-End
 
-The back-end uses a **monolithic architecture**, but components are modularized for clarity.
-
 ### Running the backend
 
 You must have the following installed: Homebrew, Docker, and Poetry (a python package manager).
