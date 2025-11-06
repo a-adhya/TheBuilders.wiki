@@ -34,11 +34,13 @@ You should now have a local MySQL instance running.
 
 > `poetry env activate`
 
-3. Now, that your python packages are set up, you should be able to run the FastAPI application to serve the backend. Run the following command:
+If you would like to see which python libraries are being used in this project, please check the pyproject.toml folder for the most up to date information.
+
+3. Now, that your python packages are set up, you should be able to run the FastAPI application to serve the backend. Run the following command from the root of the repository:
 
 > `PYTHONPATH=src poetry run uvicorn api.server:app --reload --host 127.0.0.1 --port 8000`
 
-You should now see that your application is accessible at **http://127.0.0.1:8000/**
+You should now see that the backend is accessible at **http://127.0.0.1:8000/**
 
 ---
 
