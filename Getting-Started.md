@@ -21,7 +21,7 @@ The backend depends on the following third party libraries:
 
 1. [FastAPI](https://fastapi.tiangolo.com/) - Python web framework for building APIs
 
-2. [UVICorn](https://uvicorn.dev/) - An ASGI web server implementation
+2. [UVICorn](https://uvicorn.dev/) - An ASGI web server implementation, which serves our FastAPI application
 
 
 ### Running the backend
