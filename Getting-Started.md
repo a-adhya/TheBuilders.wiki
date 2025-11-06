@@ -16,6 +16,11 @@ The front-end is implemented in **Swift** for iOS, leveraging the following Appl
 
 ## Back-End
 
+### Libraries
+The backend makes use of the following third party libraries:
+1.[FastAPI](https://fastapi.tiangolo.com/)
+2.[UVICorn](https://uvicorn.dev/)
+
 ### Running the backend
 
 You must have the following installed: Homebrew, Docker, and Poetry (a python package manager).
