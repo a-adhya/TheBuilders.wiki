@@ -8,7 +8,8 @@
 
 ### 🔗 Figma Prototype (Limited Access)
 
-[[View Prototype on Figma](https://claude.ai/chat/LINK_HERE)](LINK_HERE)
+[View Prototype on Figma](https://www.figma.com/design/Va6EnRp1I5IFr6sujx3vty/The-Builders?node-id=12-44&t=wl5OunbwgHf4ni4j-1)
+
 
 
 This document describes our final UI/UX flow and design decisions for The Builders, along with justification for changes based on results from our Usability Testing and Final Demo Presentation.
