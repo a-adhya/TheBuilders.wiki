@@ -5,6 +5,11 @@
 
 # 🎨 UI/UX Design
 ## 🏠 Home Page
+
+Purpose: Entry point for the user — provides navigation to core module, personalized outfit recomendation, and weather details that could affect the day's clothing choices.
+
+UI Features:
+
 <p align="center"> <img src="https://github.com/user-attachments/assets/1cf047c2-c3a3-4b3a-99de-0b5830e628a9" width="365" height="765" alt="Home Page Screenshot"> </p>
 
 ## 👕 Outfit Generator
