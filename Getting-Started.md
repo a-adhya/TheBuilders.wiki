@@ -18,6 +18,25 @@ The front-end is implemented in **Swift** for iOS, leveraging the following Appl
 
 The back-end uses a **monolithic architecture**, but components are modularized for clarity.
 
+### Running the backend
+
+You must have the following installed: Homebrew, Docker, and Poetry (a python package manager).
+
+First, we will spin up a local MySQL instance to run the database. First, open Docker Desktop so your docker Daemon is running. Then, run the following command from the root of the repository.
+`docker-compose up -d`
+
+You should now have a local MySQL instance running. Now, we will set up our python packages. This ensures your Python has all the packages necessary to run the API Server. From the root of the repository, run the following commands
+
+`poetry install`
+`poetry env activate`
+
+Now, that your python packages are set up, you should be able to run the FastAPI application to serve the backend. Run the following command:
+
+`PYTHONPATH=src poetry run uvicorn api.server:app --reload --host 127.0.0.1 --port 8000`
+
+You should now see that your application is accessible at **http://127.0.0.1:8000/**
+
+
 ---
 
 ### SDKs & Libraries
