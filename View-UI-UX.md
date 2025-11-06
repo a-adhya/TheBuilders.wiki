@@ -23,6 +23,7 @@ This document describes our final UI/UX flow and design decisions for The Builde
 | 🎲 Outfit Generator | Generate outfit using wardrobe + weather | Refined interaction flow, faster response |
 | 🤖 AI Feedback | Chatbot with fashion feedback | More natural AI conversation UI |
 | 🧺 Laundry Page | Manage clothes in laundry | Added dedicated view after user confusion |
+| + Upload Image | Add clothes to wardrobe |
 
 ---
 
