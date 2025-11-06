@@ -1,8 +1,8 @@
 # UI/UX Flow Map
 <p align="center"> <img src="https://github.com/user-attachments/assets/55409161-dbb2-4ecd-99e7-14b74de48acd" width="768" height="422" alt="UI/UX Flow Map Screenshot"> </p>
 
-## Figma Prototype (Limited Access)
-🔗 [View Prototype on Figma](https://www.figma.com/proto/Va6EnRp1I5IFr6sujx3vty/The-Builders?node-id=12-44&t=N4YxENa75giu1lIY-1)
+### Figma Prototype (Limited Access) here:
+[View Prototype on Figma](https://www.figma.com/proto/Va6EnRp1I5IFr6sujx3vty/The-Builders?node-id=12-44&t=N4YxENa75giu1lIY-1)
 
 # 🎨 UI/UX Design
 ## 🏠 Home Page
