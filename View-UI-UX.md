@@ -11,20 +11,6 @@
 [[View Prototype on Figma](https://claude.ai/chat/LINK_HERE)](LINK_HERE)
 
 This document describes our final UI/UX flow and design decisions for The Builders, along with justification for changes based on results from our Usability Testing and Final Demo Presentation.
-
----
-
-## 🎨 Design Summary
-
-| Module | Main Function | Key Updates (Post-Testing) |
-|--------|---------------|----------------------------|
-| 🏠 Home Page | Entry point showing avatar, weather, and navigation | Clearer layout; Weather + Avatar personalized to user |
-| 👗 Wardrobe | Add, update, delete, and manage clothing items | Redesigned Add Item & Laundry interactions |
-| 🎲 Outfit Generator | Generate outfit using wardrobe + weather | Refined interaction flow, faster response |
-| 🤖 AI Feedback | Chatbot with fashion feedback | More natural AI conversation UI |
-| 🧺 Laundry Page | Manage clothes in laundry | Added dedicated view after user confusion |
-| + Upload Image | Add clothes to wardrobe |
-
 ---
 
 ## 🏠 Home Page
@@ -51,6 +37,11 @@ During usability testing, users appreciated the avatar feature ("felt personal")
 
 ## 👕 Outfit Generator
 
+<img width="448" height="410" alt="Screenshot 2025-11-05 at 9 07 20 PM" src="https://github.com/user-attachments/assets/33dbc0d2-591d-436e-a54b-b287eae34cdb" />
+
+<img width="218" height="409" alt="Screenshot 2025-11-05 at 9 07 35 PM" src="https://github.com/user-attachments/assets/5a8b1edc-0e5a-4675-b75f-a683103a5ed7" />
+
+
 ### Purpose
 
 Allow users to input preferences (weather, formality, color, occasion) and generate AI-suggested outfits from their wardrobe.
@@ -59,17 +50,8 @@ Allow users to input preferences (weather, formality, color, occasion) and gener
 
 - Instant outfit generation using wardrobe + weather data
 - "Regenerate" and "Accept" options to iterate suggestions
-- Items moved automatically to "Laundry" upon acceptance
+- User can see their outfits on avatar
 
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/48037702-f0b0-4bc6-b989-67ea1f0f4a15" width="360" height="766" alt="Outfit Generator Screenshot">
-</p>
-
-### Testing Insight
-
-**Performance:** Users generated preferred outfits within **1 click on average** (expected ≤3).
-
-**Improvement:** Reduced generation time from **20s → 5s** and clarified buttons to prevent confusion between "Generate" and "Feedback" features.
 
 ---
 
@@ -101,9 +83,9 @@ Usability testing showed users found this feature intuitive but wanted clearer r
 
 Provide users with the ability to view, add, delete, and update their clothing items, including availability status (e.g., in laundry).
 
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/e5af6a28-b8ea-4851-9f9a-1b286e00631e" width="372" height="774" alt="Wardrobe Screenshot">
-</p>
+<img width="785" height="283" alt="Screenshot 2025-11-05 at 9 09 07 PM" src="https://github.com/user-attachments/assets/b10eae9d-bd91-43f1-93cb-a429a904fdaf" />
+
+
 
 ### ✏️ Change 1: Improved "Add Item" Button
 
@@ -115,24 +97,15 @@ Provide users with the ability to view, add, delete, and update their clothing i
 
 ---
 
-### 🧺 Change 2: Laundry Mechanic Overhaul
+### 🧺 Change 2:  Laundry Basket Page
 
 | Old Behavior | Problem | New Behavior |
 |--------------|---------|--------------|
 | Tap item → unclear toggle | Users didn't know item was added to laundry | Added clear icon + disappearing item animation |
 | No confirmation screen | Users unsure if successful | Added "Laundry Basket" page and feedback alert |
 
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/55409161-dbb2-4ecd-99e7-14b74de48acd" width="360" alt="Laundry Change Illustration">
-</p>
+<img width="237" height="454" alt="Screenshot 2025-11-05 at 9 09 45 PM" src="https://github.com/user-attachments/assets/6f3b89a4-b5ad-455d-bf9b-555745cb2287" />
 
-**Testing Video Evidence:**
-- Users failed to locate the laundry function (00:02, 00:21 in Best-of Video)
-- Adding visual feedback and a dedicated Laundry view improved recognition rates dramatically
-
----
-
-## 🧺 Laundry Basket Page
 
 ### Purpose
 
