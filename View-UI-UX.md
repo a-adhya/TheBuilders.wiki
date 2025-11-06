@@ -10,7 +10,10 @@
 
 [[View Prototype on Figma](https://claude.ai/chat/LINK_HERE)](LINK_HERE)
 
+
 This document describes our final UI/UX flow and design decisions for The Builders, along with justification for changes based on results from our Usability Testing and Final Demo Presentation.
+
+
 ---
 
 ## 🏠 Home Page
