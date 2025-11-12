@@ -181,7 +181,7 @@ Chats also accept images, which can be sent with an altered message object.
 }
 ```
 
-**NOTE:** If you submit an image larger than 8000x8000 px, it will be rejected. If you submit more than 20 images in one API request, this limit is 2000x2000 px. The client should check for this requirement before calling the API in order to avoid a 500 server error response. 
+**NOTE:** If you submit an image larger than 8000x8000 px, it will be rejected. If you submit more than 20 images in one API request, this limit is 2000x2000 px. The total maximum images allowed in one API request (no matter the size) is 100. The client should check for this requirement before calling the API in order to avoid a 500 server error response. 
 
 **System Prompt:**  
 Always set to:  
