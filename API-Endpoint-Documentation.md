@@ -170,7 +170,7 @@ Chats also accept images, which can be sent with an altered message object.
 
 ```json
 {
-  messages = [
+  "messages": [
     {"role": "user", "content": [
         {"type": "image", "source": {"type": "url", "url": "https://.../img1.jpg"}},
         {"type": "text", "text": "How does this look?"}
