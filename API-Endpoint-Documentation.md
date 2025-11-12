@@ -169,14 +169,16 @@ A conversation history as a list of message objects. Each message must include a
 Chats also accept images, which can be sent with an altered message object.
 
 ```json
-messages = [
+{
+  messages = [
     {"role": "user", "content": [
         {"type": "image", "source": {"type": "url", "url": "https://.../img1.jpg"}},
         {"type": "text", "text": "How does this look?"}
     ]},
     {"role": "assistant", "content": "Great! I would recommend darker pants."},
     {"role": "user", "content": "Are you sure?"}
-]
+  ]
+}
 ```
 
 **NOTE:** If you submit an image larger than 8000x8000 px, it will be rejected. If you submit more than 20 images in one API request, this limit is 2000x2000 px. The client should check for this requirement before calling the API in order to avoid a 500 server error response. 
