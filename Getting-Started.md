@@ -23,7 +23,7 @@ The backend depends on the following third party libraries/softwares:
 
 2. [UVICorn](https://uvicorn.dev/) - An ASGI web server implementation, which serves our FastAPI application
 
-3. [MySql](https://www.mysql.com/) - Our structured storage of choice
+3. [MySQL](https://www.mysql.com/) - Our structured storage of choice
 
 4. [MiniIO](https://github.com/minio/minio) - Our blob storage of choice
 
