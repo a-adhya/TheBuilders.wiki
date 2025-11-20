@@ -21,7 +21,6 @@ Create a new garment in the user's wardrobe.
     "material": string,
     "color": string,
     "name": string,
-    "image_url": string,
     "dirty": boolean
 }
 ```
