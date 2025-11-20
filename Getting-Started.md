@@ -17,11 +17,15 @@ The front-end is implemented in **Swift** for iOS, leveraging the following Appl
 ## Back-End
 
 ### Dependencies
-The backend depends on the following third party libraries:
+The backend depends on the following third party libraries/softwares:
 
 1. [FastAPI](https://fastapi.tiangolo.com/) - Python web framework for building APIs
 
 2. [UVICorn](https://uvicorn.dev/) - An ASGI web server implementation, which serves our FastAPI application
+
+3. [MySql](https://www.mysql.com/) - Our structured storage of choice
+
+4. [MiniIO](https://github.com/minio/minio) - Our blob storage of choice
 
 
 ### Running the backend
