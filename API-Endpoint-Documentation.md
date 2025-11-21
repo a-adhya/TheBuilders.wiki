@@ -116,36 +116,105 @@ Delete a garment in the user's wardrobe. Returns the garment that was deleted.
 ### Generate Outfit
 `POST /generate/{user_id}`
 
-Generate an outfit from user's wardrobe items.
+Generate an outfit from a user's wardrobe items. This section describes the agentic endpoint contract and how the frontend should handle `tool_request` responses.
 
-**Query Parameters:**
+**Path Parameters:**
 - `user_id` (required, integer): Owner's ID
 
 **Request Body:**
+- `optional_string` (optional, string): Context for outfit generation (e.g., "casual", "formal", free-form text)
+- `previous_messages` (optional, array of objects): A conversation state previously returned by the service. When present the service will resume the agentic loop using these messages instead of initializing a new conversation.
+
+Example request (new generation):
+
 ```json
 {
-    "optional_string": string  // Context for outfit generation
+  "optional_string": "lightweight rain jacket for commuting",
+  "previous_messages": null
 }
 ```
 
-**Response:** `200 OK`
+Example request (resuming a paused tool request):
+
 ```json
 {
-    "garments": [
-        {
-            "id": int,
-            "owner": int,
-            "category": string,
-            "material": string,
-            "color": string,
-            "name": string,
-            "image_url": string,
-            "dirty": boolean,
-            "created_at": string
-        }
-    ]
+  "optional_string": "lightweight rain jacket for commuting",
+  "previous_messages": [
+    {"role":"user","content":"..."},
+    {"role":"assistant","content":[{"type":"tool_use","name":"get_location","input":{}}]},
+    {"role":"user","content":[{"type":"tool_result","tool_use_id":"abc123","content":{"lat":12.34,"lon":56.78}}]}
+  ]
 }
 ```
+
+Important: the server treats `previous_messages` as an opaque JSON-serializable array of dicts. The structure used by the service is a simple list of objects with `role` and `content` fields; `content` may be a string or a list of tool blocks / tool results.
+
+Response: `200 OK`
+
+The response always includes a required `response_type` string which tells the frontend what to do next. Two main values are used:
+
+- `response_type: "tool_request"`
+  - The service needs the frontend to collect data (a tool result) and re-post the request with updated `previous_messages`.
+  - When `response_type` is `tool_request` the response includes a `previous_messages` field containing the conversation state the frontend should display/store and then update with the tool result.
+
+  Example `tool_request` response:
+
+  ```json
+  {
+    "response_type": "tool_request",
+    "previous_messages": [
+      {"role":"user","content":"..."},
+      {"role":"assistant","content":[{"type":"tool_use","name":"get_location","input":{}}]},
+      {"role":"user","content":[{"type":"tool_result","tool_use_id":"resp-id","content":"No location provided."}]}
+    ]
+  }
+  ```
+
+  Frontend behavior for `tool_request`:
+  - Prompt the device to collect the required tool result (e.g., request GPS from the device for `get_location`).
+  - Inspect `previous_messages` to find the **last** user object. It will take this format:
+   
+  ```json
+   {
+      "role":"user",
+      "content":[
+            {
+               "type": "tool_result",
+               "tool_use_id": "resp-id",
+               "content": "No location provided."
+            }
+         ]
+   }
+  ```
+  - Update `content[0].content to contain the tool result (e.g. the longitude and latitude of the device location). If the tool fails, leave the object unchanged. 
+  - Re-submit the same `POST /generate/{user_id}` request, now including the updated `previous_messages`.
+
+- `response_type: "garments"`
+  - The agent finished and selected garment objects are provided in `garments`.
+  - `garments` is an array of garment objects (same shape as `GarmentResponse` used elsewhere in the API).
+
+  Example `garments` response:
+
+  ```json
+  {
+    "response_type": "garments",
+    "garments": [
+      {
+        "id": 1,
+        "owner": 123,
+        "category": "SHIRT",
+        "material": "COTTON",
+        "color": "#112233",
+        "name": "Blue T-Shirt",
+        "image_url": "/img/shirt.jpg",
+        "dirty": false,
+        "created_at": "2003-09-24T00:00:00"
+      },
+      ...
+    ]
+  }
+  ```
+
 
 ### Chat with Fashion Expert  
 `POST /chat`
