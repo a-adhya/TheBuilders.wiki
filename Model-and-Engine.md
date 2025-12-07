@@ -15,52 +15,203 @@ Our engine architecture serves as the **core middleware** between the frontend i
 ## Engine Components
 
 ### 1. Database Layer
-- Stores user wardrobe data (clothing attributes, clean/dirty status).  
-- Stores metadata for uploaded images (S3 URLs, CV labels).  
-- Provides CRUD operations (create, read, update, delete).  
-- **Technology:** PostgreSQL (tentative), Google Cloud Platform for image storage.  
+
+- Stores user wardrobe data (clothing attributes, clean/dirty status).
+- Stores metadata for uploaded images (S3 URLs, CV labels).
+- Provides CRUD operations (create, read, update, delete).
+- **Technology:** MySQL 8.0 (via Docker), MinIO for object storage.
+
+#### Implementation Details
+
+The database layer uses **MySQL 8.0** (via Docker) with SQLAlchemy ORM for data persistence. The schema includes:
+
+- **Garments Table**: Stores clothing items with attributes (id, owner, category, material, color, name, image_url, dirty status, created_at)
+- **Users Table**: Manages user accounts with authentication (id, username, hashed_password, created_at)
+- **Indexing**: Optimized queries with indexes on `owner` field for fast wardrobe lookups
+
+**Object Storage:**
+- **MinIO** (S3-compatible object storage) running in Docker containers
+- Two buckets: `images` (for garment photos) and `avatars` (for user avatar images)
+- Images are stored with normalized paths: `/images/garment_{name}_{owner}` or `/images/chat_{timestamp}_{uuid}.jpg`
+- Public read access enabled for direct image serving
+
+**Data Flow:**
+- **Garment creation**: Frontend → API validates → Service layer generates image URL → Image uploaded to MinIO → Metadata stored in MySQL
+- **Image retrieval**: Database query returns image URLs → Frontend fetches directly from MinIO
 
 ---
 
 ### 2. Image Processing / Computer Vision Module
-- Handles preprocessing of uploaded images.  
-- Uses **YOLOv8** to detect and classify clothing items.  
-- Writes labeled results back into the Database.  
-- **Future extension:** Full-closet image analysis (extract items from a single photo).  
+
+- Handles preprocessing of uploaded images.
+- Uses **YOLOv8** to detect and classify clothing items.
+- Writes labeled results back into the Database.
+- **Future extension:** Full-closet image analysis (extract items from a single photo).
+
+#### Implementation Details
+
+The CV module uses **Ultralytics YOLOv8** with two specialized models:
+
+1. **Clothing Type Detection Model** (`yolov8n_clothing_type_object_detection.pt`)
+   - Object detection model that identifies clothing items in images
+   - Returns bounding boxes and class predictions for clothing categories (shirt, pants, shoes, etc.)
+   - Categories mapped to internal enum: SHIRT, TSHIRT, JACKET, SWEATER, JEANS, PANTS, SHORTS, SHOES, ACCESSORY
+
+2. **Color Classification Model** (`yolov8n_color_custom_classification_best.pt`)
+   - Classification model that determines the dominant color of clothing items
+   - Takes cropped regions from type detection as input
+   - Returns color predictions as hex color codes
+
+**Processing Pipeline:**
+1. Image upload received via `/classify` endpoint
+2. Image preprocessed (resized, normalized) for YOLO inference
+3. Type detection runs first to identify clothing items and extract bounding boxes
+4. For each detected item, color classification runs on the cropped region
+5. Results returned as JSON: `{category, category_confidence, color, color_confidence, success, error}`
+6. Frontend uses these results to auto-populate garment creation forms
+
+**Service Architecture:**
+- Singleton `ClothingClassificationService` class manages model loading and inference
+- Models loaded lazily on first classification request
+- Error handling with fallback responses if models fail to load
+- Supports both full-image classification and region-based classification
 
 ---
 
 ### 3. Agentic AI Module
-- Retrieves contextual data that influences outfit recommendations.  
-- Integrates with:  
-  - **OpenWeatherMap API** → Real-time weather.  
-  - **iOS CoreLocation SDK** → User location.  
-- Packages contextual info for LLM requests.  
+
+- Retrieves contextual data that influences outfit recommendations.
+- Integrates with:
+  - **Open-Meteo API** → Real-time weather.
+  - **iOS CoreLocation SDK** → User location.
+- Packages contextual info for LLM requests.
+
+#### Implementation Details
+
+The Agentic AI module implements a **tool-calling loop** that allows Claude to request additional context before generating outfit recommendations. This creates a dynamic, multi-step interaction rather than a single API call.
+
+**Tool Definitions:**
+
+1. **`get_location`** - Requests user's GPS coordinates from iOS device
+   - Triggered by Claude when weather context is needed
+   - iOS `LocationService` uses CoreLocation framework to get coordinates
+   - Returns latitude/longitude as JSON: `{"lat": X, "lon": Y}`
+   - Requires user permission (handled automatically by iOS)
+
+2. **`get_weather`** - Fetches current weather data for a location
+   - Uses **Open-Meteo API** (free, no API key required)
+   - Endpoint: `https://api.open-meteo.com/v1/forecast`
+   - Returns formatted weather string: temperature (°F), humidity (%), wind speed (mph), condition (Clear, Rain, Snow, etc.), daily high/low
+   - Weather codes mapped from WMO (World Meteorological Organization) standards
+
+3. **`print_outfit_garments`** - Final tool that outputs selected garment IDs
+   - Claude uses this after gathering all context to return the outfit recommendation
+
+**Agentic Loop Flow:**
+1. User requests outfit → Initial message sent to Claude with wardrobe data and context
+2. Claude analyzes request → May call `get_location` tool
+3. iOS app receives tool request → Gets GPS coordinates via CoreLocation
+4. Coordinates sent back to backend → Backend calls `get_weather` tool
+5. Weather data returned to Claude → Claude uses weather + wardrobe to generate outfit
+6. Claude calls `print_outfit_garments` → Returns list of garment IDs
+7. Backend matches IDs to actual garments → Returns outfit to frontend
+
+**Frontend Integration:**
+- iOS views implement `while true` loops to handle tool requests
+- `OutfitGenerationResult` enum: `.garments([GarmentDTO])` or `.toolRequest(messages, toolName)`
+- Location permission handled via `NSLocationWhenInUseUsageDescription` in Info.plist
+- Tool results formatted as JSON strings for Anthropic API compatibility
+
+**Benefits:**
+- Dynamic context gathering based on Claude's reasoning
+- No hardcoded weather fetching - only when needed
+- Extensible: Easy to add new tools (calendar events, style preferences, etc.)
 
 ---
 
 ### 4. LLM Interaction (Claude API)
-- Generates personalized outfit recommendations using:  
-  - Wardrobe data (Database + CV labels).  
-  - Contextual data (weather, location, events).  
-- Provides textual feedback on user-submitted outfit images.  
-- **Technology:** Anthropic Claude API.  
+
+- Generates personalized outfit recommendations using:
+  - Wardrobe data (Database + CV labels).
+  - Contextual data (weather, location, events).
+- Provides textual feedback on user-submitted outfit images.
+- **Technology:** Anthropic Claude API.
+
+#### Implementation Details
+
+**Outfit Generation Service:**
+- Uses **Claude Haiku 4.5** model (`claude-haiku-4-5-20251001`) for fast, cost-effective responses
+- Implements **tool calling** with `tool_choice: {"type": "any"}` to allow Claude to use tools as needed
+- System prompt includes wardrobe data (all available garments with attributes) and user context (occasion, preferences, mood)
+
+**Request Structure:**
 
 ---
 ## Data and Control Flow
 
-1. **Wardrobe Management**  
-   - User adds clothing via form → Controller → Database stores item.  
+### 1. Wardrobe Management
 
-2. **Image Upload and Labeling**  
-   - User uploads image → Controller → CV module processes → Labels returned and stored in Database.  
+User adds clothing via form → Controller → Database stores item.
 
-3. **Outfit Recommendation**  
-   - User requests recommendation → Controller pulls wardrobe data from Database → Agentic AI adds weather/location/events → Claude API generates outfit → Controller sends result back to frontend.  
+#### Detailed Flow:
 
-4. **Feedback on Outfit**  
-   - User uploads outfit photo → Controller forwards to Claude → Claude provides feedback → Controller returns response to frontend.  
+1. User fills form (name, category, material, color) or uploads image
+2. If image uploaded: `/classify` endpoint processes image → CV returns category/color → Form auto-populated
+3. User submits → `POST /garments` → API validates (color hex, required fields) → `GarmentService.create()`
+4. Service generates image URL path → Image uploaded to MinIO via `PUT` request
+5. Garment record created in MySQL with image URL → Response returned to frontend
 
+---
+
+### 2. Image Upload and Labeling
+
+User uploads image → Controller → CV module processes → Labels returned and stored in Database.
+
+#### Detailed Flow:
+
+1. User selects image in iOS app → Image converted to JPEG (80% quality)
+2. `POST /classify` with image data (multipart/form-data)
+3. `ClothingClassificationService.classify_image()` called
+4. YOLOv8 type detection model runs → Bounding boxes extracted
+5. Color classification runs on detected regions → Results aggregated
+6. Response: `{category: "Tops", category_confidence: 0.95, color: "#808080", color_confidence: 0.87, success: true}`
+7. Frontend uses results to pre-fill garment creation form
+
+---
+
+### 3. Outfit Recommendation
+
+User requests recommendation → Controller pulls wardrobe data from Database → Agentic AI adds weather/location/events → Claude API generates outfit → Controller sends result back to frontend.
+
+#### Detailed Flow:
+
+1. User fills context form (occasion, preferences, mood) → `POST /generate/{user_id}`
+2. Backend queries database: `GET /garments/{user_id}` → Returns all user's garments
+3. `OutfitGeneratorService.generate_outfit()` called with wardrobe + context
+4. Initial message sent to Claude with tools: `get_location`, `get_weather`, `print_outfit_garments`
+5. **Agentic Loop Begins:**
+   - Claude may call `get_location` → iOS gets GPS → Returns coordinates
+   - Backend receives coordinates → Calls `get_weather` tool → Fetches from Open-Meteo API
+   - Weather data returned to Claude → Claude analyzes wardrobe + weather + context
+   - Claude calls `print_outfit_garments` with garment IDs → Loop ends
+6. Backend matches garment IDs to actual `GarmentResponse` objects
+7. Response: `{response_type: "garments", garments: [GarmentDTO...]}`
+8. Frontend converts DTOs to `Outfit` model (top, bottom, shoes, accessories) → Displays to user
+
+---
+
+### 4. Feedback on Outfit
+
+User uploads outfit photo → Controller forwards to Claude → Claude provides feedback → Controller returns response to frontend.
+
+#### Detailed Flow:
+
+1. User uploads outfit image(s) in chat → Images uploaded to MinIO → URLs generated
+2. `POST /chat` with conversation history + image URLs
+3. `ChatService.generate_response()` formats messages for Claude
+4. Images included as content blocks: `{type: "image", source: {type: "url", url: "..."}}`
+5. Claude analyzes outfit photo + conversation context → Generates fashion advice
+6. Response text returned → Displayed in chat bubble
 ---
 
 ## Third-Party SDKs and Tools
