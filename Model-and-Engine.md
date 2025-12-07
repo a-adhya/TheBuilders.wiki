@@ -83,8 +83,7 @@ Our engine architecture serves as the **core middleware** between the frontend i
 
 - **YOLOv8** – Computer vision for clothing detection and labeling.  
 - **GCP** – Cloud storage for user-uploaded images.  
-- **OpenWeatherMap API** – Provides real-time weather conditions.  
-- **Google Calendar API** – Retrieves user’s schedule.  
+- **OpenMeteo API** – Provides real-time weather conditions.    
 - **iOS CoreLocation SDK** – Accesses user’s current location.  
 - **Claude API (Anthropic)** – Large language model for outfit recommendations and feedback.  
 
