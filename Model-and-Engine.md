@@ -35,7 +35,6 @@ Our engine architecture serves as the **core middleware** between the frontend i
 - Integrates with:  
   - **OpenWeatherMap API** → Real-time weather.  
   - **iOS CoreLocation SDK** → User location.  
-  - **Google Calendar API** → Daily events.  
 - Packages contextual info for LLM requests.  
 
 ---
