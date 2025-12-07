@@ -47,22 +47,6 @@ Our engine architecture serves as the **core middleware** between the frontend i
 - **Technology:** Anthropic Claude API.  
 
 ---
-
-### 5. Controller / API Layer
-- RESTful API endpoints for frontend ↔ engine communication.  
-- Example routes:  
-  ```http
-  POST /api/image/upload           # Upload image from frontend (iOS)
-  POST /api/image/process          # Process uploaded image via YOLOv8 CV engine
-  GET /api/image/url               # Retrieve processed image URL (stored in S3)
-  GET /weather/query               # Gets weather data for coordinates
-  POST /cv/detect                  # Runs YOLOv8 object detection
-  POST /api/ai/agent               # Runs agentic reasoning via LangChain
-  POST /api/ai/claude              # Calls Claude API endpoint  
-  POST /api/user/login             # Log in user (OAuth/Email)
-  GET /api/user/settings           # Get/update user settings
-
-
 ## Data and Control Flow
 
 1. **Wardrobe Management**  
