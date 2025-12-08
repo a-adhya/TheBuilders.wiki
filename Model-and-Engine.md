@@ -16,12 +16,12 @@ Our engine architecture serves as the **core middleware** between the frontend i
 
 ## Engine Components
 
-### 1. Database Layer
+### 1. Database/API Layer
 
 - Stores user wardrobe data (clothing attributes, clean/dirty status).
-- Stores metadata for uploaded images (S3 URLs, CV labels).
+- Stores metadata for uploaded images (CDN URLs).
 - Provides CRUD operations (create, read, update, delete).
-- **Technology:** MySQL 8.0 (via Docker), MinIO for object storage.
+- **Technology:** MySQL 8.0 (via Docker), MinIO for object storage, FastAPI to serve python application
 
 #### Implementation Details
 
@@ -38,8 +38,9 @@ The database layer uses **MySQL 8.0** (via Docker) with SQLAlchemy ORM for data 
 - Public read access enabled for direct image serving
 
 **Data Flow:**
-- **Garment creation**: Frontend → API validates → Service layer generates image URL → Image uploaded to MinIO → Metadata stored in MySQL
-- **Image retrieval**: Database query returns image URLs → Frontend fetches directly from MinIO
+- **Garment creation**: Frontend → API validates → Service layer persists clothing item to MySQL + generates image URL → frontend uploads to MinIO. This flow can seem a bit odd at first. Why don't we send the image bytes to the backend? We chose to not send bytes to the backend to avoid unnecessary client traffic; there is no reason to send all these bytes to the backend to simply resend them to blob storage. It makes more sense to just directly upload the bytes to blob storage from the frontend!
+- **Garment read/update/deletion**: Frontend → API validates → Service layer read/updates/deletes clothing clothing item in MySQL
+- **Image retrieval**: Database query returns image URLs → Frontend fetches images directly from MinIO
 
 ---
 
@@ -48,7 +49,6 @@ The database layer uses **MySQL 8.0** (via Docker) with SQLAlchemy ORM for data 
 - Handles preprocessing of uploaded images.
 - Uses **YOLOv8** to detect and classify clothing items.
 - Writes labeled results back into the Database.
-- **Future extension:** Full-closet image analysis (extract items from a single photo).
 
 #### Implementation Details
 
@@ -71,12 +71,6 @@ The CV module uses **Ultralytics YOLOv8** with two specialized models:
 4. For each detected item, color classification runs on the cropped region
 5. Results returned as JSON: `{category, category_confidence, color, color_confidence, success, error}`
 6. Frontend uses these results to auto-populate garment creation forms
-
-**Service Architecture:**
-- Singleton `ClothingClassificationService` class manages model loading and inference
-- Models loaded lazily on first classification request
-- Error handling with fallback responses if models fail to load
-- Supports both full-image classification and region-based classification
 
 ---
 
@@ -131,7 +125,7 @@ The Agentic AI module implements a **tool-calling loop** that allows Claude to r
 
 ---
 
-### 4. LLM Interaction (Claude API)
+### 4. LLM Interaction (Claude API, Gemini API)
 
 - Generates personalized outfit recommendations using:
   - Wardrobe data (Database + CV labels).
