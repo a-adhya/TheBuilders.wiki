@@ -269,6 +269,47 @@ Returns the assistant's reply as a string.
 - `500` Internal Server Error: Unexpected error or no text returned from Claude
 
 
+### Create Avatar
+`POST /users/{user_id}/avatar`
+
+Creates an avatar for a given user. [Code Pointer](https://github.com/a-adhya/TheBuilders/blob/main/src/api/server.py#L269-L286)
+
+**Request Body:**
+```json
+{
+    "user_id": int,
+    "image": bytes,
+}
+```
+
+**Response:** `201 Created`
+```json
+{
+    "avatar_url": str, # the link for the CDN; will be the avatar image
+}
+```
+
+### Try On Clothes
+`POST /users/{user_id}/tryon`
+
+Returns an AI generated image of the given users avatar trying on garments. [Code Pointer](https://github.com/a-adhya/TheBuilders/blob/main/src/api/server.py#L327-L343)
+
+**Request Body:**
+```json
+{
+    "user_id": int,
+    "garments": list[int],
+}
+```
+
+**Response:** `201 Created`
+```json
+{
+    "avatar_url": str, # the link for the CDN; will be the avatar image
+}
+```
+
+
 ## Enums
 
 ### Category
