@@ -127,20 +127,30 @@ The Agentic AI module implements a **tool-calling loop** that allows Claude to r
 
 ### 4. LLM Interaction (Claude API, Gemini API)
 
+### Claude 
 - Generates personalized outfit recommendations using:
   - Wardrobe data (Database + CV labels).
   - Contextual data (weather, location, events).
 - Provides textual feedback on user-submitted outfit images.
 - **Technology:** Anthropic Claude API.
 
-#### Implementation Details
-
+Most of this functionality is captured by the Outfit Generation service, which we have outlined below.
 **Outfit Generation Service:**
 - Uses **Claude Haiku 4.5** model (`claude-haiku-4-5-20251001`) for fast, cost-effective responses
 - Implements **tool calling** with `tool_choice: {"type": "any"}` to allow Claude to use tools as needed
 - System prompt includes wardrobe data (all available garments with attributes) and user context (occasion, preferences, mood)
 
-**Request Structure:**
+### Gemini API
+- Generates user avatars and previews of avatars wearing outfits using:
+  - Wardrobe data
+  - Avatar data
+
+ Most of this functionality is captured by the Avatar Service, which we have outlined below.
+**Avatar Service:**
+- Uses Gemini Nano Banana model for creating avatars.
+- We create avatars by providing the model with an image of the user and a formatted prompt to ensure consistent avatar output
+- We create previews of users trying on clothes by providing the model with the avatar from above and a formatted prompt to describe the clothing items to put on the avatar. Due to cost limitations, we were not able to provide the model with images of the clothes; the model with such capabilities would have been 50 cents per request.
+
 
 ---
 ## Data and Control Flow
