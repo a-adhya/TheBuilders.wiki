@@ -11,7 +11,6 @@
 ## Overview
 
 We use a monolith design. In our engine, we have an API server (labeled as backend main handler in the above diagram), storage options (sql and blob), and different third party APIs. Overall, our engine will manages user wardrobe data, processes clothing images via computer vision (CV), integrates contextual information through Agentic AI (e.g., weather, calendar events, location), and communicates with various large language models (**Claude API and Gemini Nano Banana**) to generate outfit recommendations, provide outfit feedback, and create avatars for our users.
----
 
 ## Engine Components
 
