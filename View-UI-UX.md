@@ -186,3 +186,5 @@ The original add-item mechanism was one of the most problematic features in test
 ## 📹 Video Demonstrations
 
 **"Best of" Video:** [https://youtu.be/1gjtmfNheEY](https://youtu.be/1gjtmfNheEY)
+
+**Final UIUX Video :** https://www.youtube.com/watch?v=Zfn1jGQQ_ZM
