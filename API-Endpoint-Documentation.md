@@ -2,19 +2,6 @@
 
 ## Overview
 - RESTful API endpoints for frontend ↔ engine communication.  
-- Example routes:  
-  ```http
-  POST /api/image/upload           # Upload image from frontend (iOS)
-  POST /api/image/process          # Process uploaded image via YOLOv8 CV engine
-  GET /api/image/url               # Retrieve processed image URL (stored in S3)
-  GET /weather/query               # Gets weather data for coordinates
-  POST /cv/detect                  # Runs YOLOv8 object detection
-  POST /api/ai/agent               # Runs agentic reasoning via LangChain
-  POST /api/ai/claude              # Calls Claude API endpoint  
-  POST /api/user/login             # Log in user (OAuth/Email)
-  GET /api/user/settings           # Get/update user settings
-
-
 
 ## Base URL
 `http://localhost:8000`
@@ -24,7 +11,7 @@
 ### Create Garment
 `POST /garments`
 
-Create a new garment in the user's wardrobe.
+Create a new garment in the user's wardrobe. [Code Pointer](https://github.com/a-adhya/TheBuilders/blob/main/src/api/server.py#L100-L122)
 
 **Request Body:**
 ```json
@@ -56,7 +43,7 @@ Create a new garment in the user's wardrobe.
 ### Update Garment
 `PATCH /garments/{garment_id}`
 
-Update an existing garment's properties.
+Update an existing garment's properties. [Code Pointer](https://github.com/a-adhya/TheBuilders/blob/main/src/api/server.py#L126-L156)
 
 **Parameters:**
 - `id` (path parameter, integer): Garment ID
@@ -81,7 +68,7 @@ Returns updated garment object
 ### Get Wardrobe
 `GET /garments/{user_id}`
 
-Retrieve garments for a specific user.
+Retrieve garments for a specific user. [Code Pointer](https://github.com/a-adhya/TheBuilders/blob/main/src/api/server.py#L160-L179)
 
 **Query Parameters:**
 - `user_id` (required, integer): Owner's ID
@@ -109,7 +96,7 @@ Retrieve garments for a specific user.
 ### Delete Garment
 `DELETE /garments/{garment_id}`
 
-Delete a garment in the user's wardrobe. Returns the garment that was deleted.
+Delete a garment in the user's wardrobe. Returns the garment that was deleted. [Code Pointer](https://github.com/a-adhya/TheBuilders/blob/main/src/api/server.py#L250-L265)
 
 **Response:** `200 Created`
 ```json
@@ -129,7 +116,7 @@ Delete a garment in the user's wardrobe. Returns the garment that was deleted.
 ### Generate Outfit
 `POST /generate/{user_id}`
 
-Generate an outfit from a user's wardrobe items. This section describes the agentic endpoint contract and how the frontend should handle `tool_request` responses.
+Generate an outfit from a user's wardrobe items. This section describes the agentic endpoint contract and how the frontend should handle `tool_request` responses. [Code Pointer](https://github.com/a-adhya/TheBuilders/blob/main/src/api/server.py#L183-L213)
 
 **Path Parameters:**
 - `user_id` (required, integer): Owner's ID
@@ -232,7 +219,7 @@ The response always includes a required `response_type` string which tells the f
 ### Chat with Fashion Expert  
 `POST /chat`
 
-Get expert fashion advice from a chatbot powered by Anthropic Claude, with full conversation context.
+Get expert fashion advice from a chatbot powered by Anthropic Claude, with full conversation context. [Code Pointer](https://github.com/a-adhya/TheBuilders/blob/main/src/api/server.py#L216-L246)
 
 **Request Body:**  
 A conversation history as a list of message objects. Each message must include a `role` (`"user"` or `"assistant"`) and a `content` string.
