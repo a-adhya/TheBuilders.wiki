@@ -10,32 +10,18 @@
 
 ## Overview
 
-We use a monolith design. In our engine, we have an API server, storage options, and different third party APIs. Overall, our engine will manages user wardrobe data, processes clothing images via computer vision (CV), integrates contextual information through Agentic AI (e.g., weather, calendar events, location), and communicates with a large language model (**Claude API**) to generate outfit recommendations and provide feedback.
+We use a monolith design. In our engine, we have an API server (labeled as backend main handler in the above diagram), storage options (sql and blob), and different third party APIs. Overall, our engine will manages user wardrobe data, processes clothing images via computer vision (CV), integrates contextual information through Agentic AI (e.g., weather, calendar events, location), and communicates with various large language models (**Claude API and Gemini Nano Banana**) to generate outfit recommendations, provide outfit feedback, and create avatars for our users.
 
 ---
 
 ## Engine Components
 
-### 1. Database/API Layer
+### 1. Databases
 
-- Stores user wardrobe data (clothing attributes, clean/dirty status).
-- Stores metadata for uploaded images (CDN URLs).
-- Provides CRUD operations (create, read, update, delete).
-- **Technology:** MySQL 8.0 (via Docker), MinIO for object storage, FastAPI to serve python application
+The first database we use is MySQL 8.0, serviced via a docker container. Within our database layer, we have several tables. For example, we have the **Garments Table**, which stores clothing items with attributes (id, owner, category, material, color, name, image_url, dirty status, created_at) and the **Users Table**, which user accounts with authentication (id, username, hashed_password, created_at). Within the database layer with use SQLALchemy ORM for data persistence.
 
-#### Implementation Details
+We also use a local blob storage called MiniIO (an S3-compatible object storage) also being serviced via docker containers. Within this blob storage, we have two buckets: `images` (for garment photos) and `avatars` (for user avatar images). Within each of these buckets, images are stored under normalized paths, determined by the backend service.
 
-The database layer uses **MySQL 8.0** (via Docker) with SQLAlchemy ORM for data persistence. The schema includes:
-
-- **Garments Table**: Stores clothing items with attributes (id, owner, category, material, color, name, image_url, dirty status, created_at)
-- **Users Table**: Manages user accounts with authentication (id, username, hashed_password, created_at)
-- **Indexing**: Optimized queries with indexes on `owner` field for fast wardrobe lookups
-
-**Object Storage:**
-- **MinIO** (S3-compatible object storage) running in Docker containers
-- Two buckets: `images` (for garment photos) and `avatars` (for user avatar images)
-- Images are stored with normalized paths: `/images/garment_{name}_{owner}` or `/images/chat_{timestamp}_{uuid}.jpg`
-- Public read access enabled for direct image serving
 
 **Data Flow:**
 - **Garment creation**: Frontend → API validates → Service layer persists clothing item to MySQL + generates image URL → frontend uploads to MinIO. This flow can seem a bit odd at first. Why don't we send the image bytes to the backend? We chose to not send bytes to the backend to avoid unnecessary client traffic; there is no reason to send all these bytes to the backend to simply resend them to blob storage. It makes more sense to just directly upload the bytes to blob storage from the frontend!
