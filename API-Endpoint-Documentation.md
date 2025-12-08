@@ -272,7 +272,7 @@ Returns the assistant's reply as a string.
 ### Create Avatar
 `POST /users/{user_id}/avatar`
 
-Creates an avatar for a given user. [Code Pointer](https://github.com/a-adhya/TheBuilders/blob/main/src/api/server.py#L269-L286)
+Creates an avatar for a given user. This endpoint will interact with the Gemini API. Specifically, it will call the [Gemini API](https://github.com/a-adhya/TheBuilders/blob/main/src/services/avatar_service.py#L22-L58) with the image provided in the request + a [prompt](https://github.com/a-adhya/TheBuilders/blob/main/src/services/avatar_service.py#L60-L91) we have engineered to return a uniform, neutral avatar in the form of bytes. We then take these bytes from the Gemini API and upload it to blob storage. The key for the avatar will be generated using the users id. We then ultimately return this CDN key. [Code Pointer](https://github.com/a-adhya/TheBuilders/blob/main/src/api/server.py#L269-L286)
 
 **Request Body:**
 ```json
