@@ -8,7 +8,7 @@ Karthik was a part of the frontend team. Karthik worked alongside Yan and Angshu
 
 ## Jared Diaz
 ***
-Jared was a part of the backend team. Jared worked alongside Phillip and MJ on the backend and set up the main mock database.
+Jared was a part of the backend team. Jared helped set up the infrastructure of the project such as Blob storage and the Database. On top of this, he handled building out backend functionality such as creating clothing items, uploading images, and interacting with Gemini Nano Banana for avatar creation / outfit try on.
 
 ## Mrunmayee Jere
 ***
