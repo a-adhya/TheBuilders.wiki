@@ -66,7 +66,7 @@ You should now see that the backend is accessible at **http://127.0.0.1:8000/**
 
 * **[[Claude API](https://docs.anthropic.com/claude/docs/intro-to-claude)](https://docs.anthropic.com/claude/docs/intro-to-claude)** – Large language model API endpoint from Anthropic.
 * **[[Open-Meteo API](https://open-meteo.com/en/docs)](https://open-meteo.com/en/docs)** – API for fetching weather data.
-* **[[Gemini API](https://ai.google.dev/gemini-api/docs)** – API for interacting with image model Nano Banana
+* **[[Gemini API]](https://ai.google.dev/gemini-api/docs)** – API for interacting with image model Nano Banana
 
 ---
 
