@@ -1,6 +1,6 @@
 ## Angshu Adhya
 ***
-Angshu was a part of the frontend team. Angshu worked with Karthik and Yan to design and implement the main UI/UX features on Figma. He also contributed to the CV part by training the clothing type detection model. 
+Angshu was a part of the frontend team. Angshu worked with Karthik and Yan to design and implement the main UI/UX features. He also contributed to the CV part by training the clothing type detection model. 
 
 ## Karthik Jonnalagadda
 ***
