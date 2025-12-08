@@ -10,7 +10,7 @@
 
 ## Overview
 
-Our engine architecture serves as the **core middleware** between the frontend interface and backend logic. It manages user wardrobe data, processes clothing images via computer vision (CV), integrates contextual information through Agentic AI (e.g., weather, calendar events, location), and communicates with a large language model (**Claude API**) to generate outfit recommendations and provide feedback.
+We use a monolith design. In our engine, we have an API server, storage options, and different third party APIs. Overall, our engine will manages user wardrobe data, processes clothing images via computer vision (CV), integrates contextual information through Agentic AI (e.g., weather, calendar events, location), and communicates with a large language model (**Claude API**) to generate outfit recommendations and provide feedback.
 
 ---
 
