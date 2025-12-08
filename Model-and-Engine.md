@@ -11,7 +11,6 @@
 ## Overview
 
 We use a monolith design. In our engine, we have an API server (labeled as backend main handler in the above diagram), storage options (sql and blob), and different third party APIs. Overall, our engine will manages user wardrobe data, processes clothing images via computer vision (CV), integrates contextual information through Agentic AI (e.g., weather, calendar events, location), and communicates with various large language models (**Claude API and Gemini Nano Banana**) to generate outfit recommendations, provide outfit feedback, and create avatars for our users.
-
 ---
 
 ## Engine Components
@@ -22,11 +21,10 @@ The first database we use is MySQL 8.0, serviced via a docker container. Within 
 
 We also use a local blob storage called MiniIO (an S3-compatible object storage) also being serviced via docker containers. Within this blob storage, we have two buckets: `images` (for garment photos) and `avatars` (for user avatar images). Within each of these buckets, images are stored under normalized paths, determined by the backend service.
 
-
-**Data Flow:**
-- **Garment creation**: Frontend → API validates → Service layer persists clothing item to MySQL + generates image URL → frontend uploads to MinIO. This flow can seem a bit odd at first. Why don't we send the image bytes to the backend? We chose to not send bytes to the backend to avoid unnecessary client traffic; there is no reason to send all these bytes to the backend to simply resend them to blob storage. It makes more sense to just directly upload the bytes to blob storage from the frontend!
-- **Garment read/update/deletion**: Frontend → API validates → Service layer read/updates/deletes clothing clothing item in MySQL
-- **Image retrieval**: Database query returns image URLs → Frontend fetches images directly from MinIO
+We use these databases at various flows throughout our app. We have outlined these flows below.
+- **Garment creation**: The backend receives the request. From there, it persists the clothing attributes, such as category, name, and the generated image URL to the MySQL database. The frontend uses this generated image url to upload the image of the garment to the blob storage. This flow can seem a bit odd at first. Why don't we send the image bytes to the backend? We chose to not send bytes to the backend to avoid unnecessary client traffic; there is no reason to send all these bytes to the backend to simply resend them to blob storage. It makes more sense to just directly upload the bytes to blob storage from the frontend!
+- **Garment read/update/deletion**: The backend receives the request and performs the corresponding operation to the MySQL database (CRUD Operations)
+- **Getting Images of Clothes**: Since only the backend knows where clothing is stored, the frontend must use the image url stored in the MySQL database to interact with MinIO. Once it has this url, the frontend directly interacts with MinIO using an S3-compatible client.
 
 ---
 
