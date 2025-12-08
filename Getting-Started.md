@@ -59,7 +59,6 @@ You should now see that the backend is accessible at **http://127.0.0.1:8000/**
 ### SDKs & Libraries
 
 * **[[YOLOv8 SDK](https://docs.ultralytics.com/)](https://docs.ultralytics.com/)** – Computer Vision library for image recognition and object detection.
-* **[[LangChain](https://www.langchain.com/)](https://www.langchain.com/)** – Framework for developing applications powered by large language models, used here for Agentic AI functions.
 
 ---
 
