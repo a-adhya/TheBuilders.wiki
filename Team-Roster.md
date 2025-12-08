@@ -1,10 +1,10 @@
 ## Angshu Adhya
 ***
-Angshu was a part of the frontend team. Angshu worked with Karthik and Yan design the main UI/UX features. He also contributed to the CV part by training the clothing type detection model. 
+Angshu was a part of the frontend team. Angshu worked with Karthik and Yan to design and implement the main UI/UX features on Figma. He also contributed to the CV part by training the clothing type detection model. 
 
 ## Karthik Jonnalagadda
 ***
-Karthik was a part of the frontend team. Karthik worked alongside Yan and Angshu on the main UI/UX features. He also contributed to the Agentic AI pipeline. 
+Karthik was a part of the frontend team. Karthik worked alongside Yan and Angshu to design and implement the main UI/UX features. He also contributed to the Agentic AI pipeline. 
 
 ## Jared Diaz
 ***
