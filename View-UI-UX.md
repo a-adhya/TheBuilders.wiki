@@ -22,11 +22,10 @@ This document describes our final UI/UX flow and design decisions for The Builde
 
 **GitHub Source:**
 
-HomeView.swift
-https://github.com/a-adhya/TheBuilders/blob/main/ios/The%20Builders/HomeView.swift
+[Homepage + Avatar View](https://github.com/a-adhya/TheBuilders/blob/main/ios/The%20Builders/HomeView.swift#L31C1-L274C2)
 
-AvatarManager.swift
-https://github.com/a-adhya/TheBuilders/blob/main/ios/The%20Builders/AvatarAPI.swift
+[Generate Avatar & Avatar try-on](https://github.com/a-adhya/TheBuilders/blob/main/ios/The%20Builders/AvatarAPI.swift#L62C1-L266C1)
+[Avatar Manager](https://github.com/a-adhya/TheBuilders/blob/main/ios/The%20Builders/AvatarManager.swift#L12-L20)
 
 **Description of the Feature**
 
@@ -51,9 +50,9 @@ Weather visibility also improved users’ understanding of how outfit recommenda
 <img width="218" height="409" alt="Screenshot 2025-11-05 at 9 07 35 PM" src="https://github.com/user-attachments/assets/5a8b1edc-0e5a-4675-b75f-a683103a5ed7" />
 
 **Code Reference:**
-- [OutfitGeneratorView.swift](https://github.com/a-adhya/TheBuilders/blob/c840f6ad0071cad50503b3a8e0f26efdac29714d/ios/The%20Builders/OutfitGeneratorView.swift#L208-L290) - Outfit generation form and agentic loop implementation
-- [OutfitGeneratedView.swift](https://github.com/a-adhya/TheBuilders/blob/c840f6ad0071cad50503b3a8e0f26efdac29714d/ios/The%20Builders/OutfitGeneratedView.swift#L170-L242) - Display generated outfits with regeneration capability
-- [OutfitTryOnView1.swift](https://github.com/a-adhya/TheBuilders/blob/c840f6ad0071cad50503b3a8e0f26efdac29714d/ios/The%20Builders/OutfitTryOnView1.swift#L223-L289) - Avatar try-on view with outfit visualization
+- [OutfitGenerator View](https://github.com/a-adhya/TheBuilders/blob/main/ios/The%20Builders/OutfitGeneratorView.swift#L28-L206) - Outfit generation form and agentic loop implementation
+- [OutfitGenerated View](https://github.com/a-adhya/TheBuilders/blob/main/ios/The%20Builders/OutfitGeneratedView.swift#L45-L168) - Display generated outfits with regeneration capability
+- [Avatar Trying on outfit](https://github.com/a-adhya/TheBuilders/blob/c840f6ad0071cad50503b3a8e0f26efdac29714d/ios/The%20Builders/OutfitTryOnView1.swift#L223-L289) - Avatar try-on view with outfit visualization
 
 **Description**
 
@@ -85,9 +84,9 @@ Users also appreciated seeing outfits directly on their avatars, which helped th
 
 
 **Code Reference:**
-- [FeedbackView.swift](https://github.com/a-adhya/TheBuilders/blob/c840f6ad0071cad50503b3a8e0f26efdac29714d/ios/The%20Builders/FeedbackView.swift#L1-L100) - Chat interface with image upload support
-- [ChatServiceAPI.swift](https://github.com/a-adhya/TheBuilders/blob/c840f6ad0071cad50503b3a8e0f26efdac29714d/ios/The%20Builders/ChatServiceAPI.swift#L171-L240) - Backend communication and message formatting
-- [S3UploadService.swift](https://github.com/a-adhya/TheBuilders/blob/c840f6ad0071cad50503b3a8e0f26efdac29714d/ios/The%20Builders/S3UploadService.swift#L42-L74) - Image upload to MinIO storage
+- [Feedback View](https://github.com/a-adhya/TheBuilders/blob/main/ios/The%20Builders/FeedbackView.swift#L151-L455) - Chat interface with image upload support
+- [ChatServiceAPI](https://github.com/a-adhya/TheBuilders/blob/main/ios/The%20Builders/ChatServiceAPI.swift#L156-L256) - Backend communication and message formatting
+- [S3UploadService](https://github.com/a-adhya/TheBuilders/blob/main/ios/The%20Builders/S3UploadService.swift#L28-L85) - Image upload to MinIO storage
 
 **Description**
 
@@ -118,8 +117,8 @@ The restructuring significantly reduced misuse and helped users form accurate me
 
 
 **Code Reference:**
-- [WardrobeView.swift](https://github.com/a-adhya/TheBuilders/blob/c840f6ad0071cad50503b3a8e0f26efdac29714d/ios/The%20Builders/WardrobeView.swift#L10-L100) - Main wardrobe view with category filtering and laundry toggle
-- [WardrobeManager.swift](https://github.com/a-adhya/TheBuilders/blob/c840f6ad0071cad50503b3a8e0f26efdac29714d/ios/The%20Builders/WardrobeManager.swift#L1-L72) - Wardrobe data management and API communication
+- [Wardrobe View](https://github.com/a-adhya/TheBuilders/blob/main/ios/The%20Builders/WardrobeView.swift#L21-L124) - Main wardrobe view with category filtering and laundry toggle
+- [Wardrobe Manager](https://github.com/a-adhya/TheBuilders/blob/main/ios/The%20Builders/WardrobeManager.swift#L40-L167) - Wardrobe data management and API communication
 
 
 **Description**
@@ -157,9 +156,9 @@ We introduced a dedicated Laundry Basket page, with a toggle that filters betwee
 
 
 **Code Reference:**
-- [WardrobeView.swift](https://github.com/a-adhya/TheBuilders/blob/c840f6ad0071cad50503b3a8e0f26efdac29714d/ios/The%20Builders/WardrobeView.swift#L80-L95) - "Add Item" button implementation
-- [WardrobeView.swift](https://github.com/a-adhya/TheBuilders/blob/c840f6ad0071cad50503b3a8e0f26efdac29714d/ios/The%20Builders/WardrobeView.swift#L128-L160) - Laundry toggle and filtering logic
-- [ClothingItemCard.swift](https://github.com/a-adhya/TheBuilders/blob/c840f6ad0071cad50503b3a8e0f26efdac29714d/ios/The%20Builders/ClothingItemCard.swift#L1-L100) - Item card with laundry action buttons
+- ["Add Item" button implementation](https://github.com/a-adhya/TheBuilders/blob/c840f6ad0071cad50503b3a8e0f26efdac29714d/ios/The%20Builders/WardrobeView.swift#L80-L95) - 
+- [ Laundry toggle and filtering logic](https://github.com/a-adhya/TheBuilders/blob/c840f6ad0071cad50503b3a8e0f26efdac29714d/ios/The%20Builders/WardrobeView.swift#L128-L160) -
+- [Item card with laundry action buttons](https://github.com/a-adhya/TheBuilders/blob/c840f6ad0071cad50503b3a8e0f26efdac29714d/ios/The%20Builders/ClothingItemCard.swift#L1-L100) - Item card with laundry action buttons
 
 
 ---
@@ -170,8 +169,8 @@ We introduced a dedicated Laundry Basket page, with a toggle that filters betwee
 
 
 **Code Reference:**
-- [AddClothingItemView.swift](https://github.com/a-adhya/TheBuilders/blob/c840f6ad0071cad50503b3a8e0f26efdac29714d/ios/The%20Builders/AddClothingItemView.swift#L150-L188) - AI classification integration and form auto-fill
-- [AddClothingItemView.swift](https://github.com/a-adhya/TheBuilders/blob/c840f6ad0071cad50503b3a8e0f26efdac29714d/ios/The%20Builders/AddClothingItemView.swift#L400-L450) - Image upload and garment creation submission
+- [AddClothingItemView.swift](https://github.com/a-adhya/TheBuilders/blob/main/ios/The%20Builders/AddClothingItemView.swift#L386-L429) - AI classification integration and form auto-fill
+- [AddClothingItemView.swift](https://github.com/a-adhya/TheBuilders/blob/main/ios/The%20Builders/AddClothingItemView.swift#L432-L462) - Image upload and garment creation submission
 
 **Description**
 
