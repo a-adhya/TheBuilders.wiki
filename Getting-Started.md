@@ -60,7 +60,7 @@ You should now see that the backend is accessible at **http://127.0.0.1:8000/**
 
 ### SDKs & Libraries
 
-* [YOLOv8 SDK](https://docs.ultralytics.com/)](https://docs.ultralytics.com/) – Computer Vision library for image recognition and object detection.
+* [YOLOv8 SDK](https://docs.ultralytics.com/) – Computer Vision library for image recognition and object detection.
 
 ---
 
