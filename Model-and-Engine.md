@@ -59,21 +59,30 @@ The Agentic AI module implements a **tool-calling loop** that allows Claude to r
 **Tool Definitions:**
 
 1. **`get_location`** - Requests user's GPS coordinates from iOS device
+
    - Triggered by Claude when weather context is needed
    - iOS `LocationService` uses CoreLocation framework to get coordinates
    - Returns latitude/longitude as JSON: `{"lat": X, "lon": Y}`
    - Requires user permission (handled automatically by iOS)
+   - [Tool Definition](https://github.com/a-adhya/TheBuilders/blob/c840f6ad0071cad50503b3a8e0f26efdac29714d/src/services/outfit_generator_service.py#L136-L142) - Backend tool schema definition
+   - [iOS LocationService](https://github.com/a-adhya/TheBuilders/blob/c840f6ad0071cad50503b3a8e0f26efdac29714d/ios/The%20Builders/LocationService.swift#L44-L76) - GPS coordinate retrieval implementation
 
 2. **`get_weather`** - Fetches current weather data for a location
+
    - Uses **Open-Meteo API** (free, no API key required)
    - Endpoint: `https://api.open-meteo.com/v1/forecast`
    - Returns formatted weather string: temperature (°F), humidity (%), wind speed (mph), condition (Clear, Rain, Snow, etc.), daily high/low
    - Weather codes mapped from WMO (World Meteorological Organization) standards
+   - [Tool Definition](https://github.com/a-adhya/TheBuilders/blob/c840f6ad0071cad50503b3a8e0f26efdac29714d/src/services/outfit_generator_service.py#L144-L155) - Backend tool schema definition
+
+   - [Weather API Implementation](https://github.com/a-adhya/TheBuilders/blob/c840f6ad0071cad50503b3a8e0f26efdac29714d/src/services/outfit_generator_service.py#L33-L81) - Open-Meteo API call and weather code mapping
 
 3. **`print_outfit_garments`** - Final tool that outputs selected garment IDs
    - Claude uses this after gathering all context to return the outfit recommendation
+   - [Tool Definition](https://github.com/a-adhya/TheBuilders/blob/c840f6ad0071cad50503b3a8e0f26efdac29714d/src/services/outfit_generator_service.py#L116-L134) - Backend tool schema definition
 
 **Agentic Loop Flow:**
+
 1. User requests outfit → Initial message sent to Claude with wardrobe data and context
 2. Claude analyzes request → May call `get_location` tool
 3. iOS app receives tool request → Gets GPS coordinates via CoreLocation
@@ -83,16 +92,23 @@ The Agentic AI module implements a **tool-calling loop** that allows Claude to r
 7. Backend matches IDs to actual garments → Returns outfit to frontend
 
 **Frontend Integration:**
+
 - iOS views implement `while true` loops to handle tool requests
 - `OutfitGenerationResult` enum: `.garments([GarmentDTO])` or `.toolRequest(messages, toolName)`
 - Location permission handled via `NSLocationWhenInUseUsageDescription` in Info.plist
 - Tool results formatted as JSON strings for Anthropic API compatibility
 
+- [Agentic Loop Implementation](https://github.com/a-adhya/TheBuilders/blob/c840f6ad0071cad50503b3a8e0f26efdac29714d/ios/The%20Builders/OutfitGeneratorView.swift#L224-L290) - Frontend agentic loop with tool request handling
+
+- [Tool Result Formatting](https://github.com/a-adhya/TheBuilders/blob/c840f6ad0071cad50503b3a8e0f26efdac29714d/ios/The%20Builders/OutfitGenerationHelper.swift#L7-L66) - Helper functions for formatting location tool results
+
+- [Backend Agentic Loop](https://github.com/a-adhya/TheBuilders/blob/c840f6ad0071cad50503b3a8e0f26efdac29714d/src/services/outfit_generator_service.py#L182-L298) - Backend tool execution and loop management
+
 **Benefits:**
+
 - Dynamic context gathering based on Claude's reasoning
 - No hardcoded weather fetching - only when needed
 - Extensible: Easy to add new tools (calendar events, style preferences, etc.)
-
 ---
 
 ### 4. LLM Interaction (Claude API, Gemini API)
