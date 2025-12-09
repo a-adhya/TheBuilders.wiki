@@ -5,7 +5,6 @@
 <img width="920" height="701" alt="Screenshot 2025-12-08 at 5 34 38 PM" src="https://github.com/user-attachments/assets/cd90431a-a029-44dd-a7c3-bff90dd7067d" />
 
 
-
 # Model and Engine Architecture
 
 ## Overview
@@ -98,97 +97,14 @@ The Agentic AI module implements a **tool-calling loop** that allows Claude to r
 
 ### 4. LLM Interaction (Claude API, Gemini API)
 
+We use Claude for both agentic workflows and general LLM usage. The Agentic section above has outlined the agentic usage. 
+
 ### Claude 
-- Generates personalized outfit recommendations using:
-  - Wardrobe data (Database + CV labels).
-  - Contextual data (weather, location, events).
-- Provides textual feedback on user-submitted outfit images.
-- **Technology:** Anthropic Claude API.
+We use Claude to allow users to interact with a chat bot. Most of this functionality is captured in the [Chat Service](https://github.com/a-adhya/TheBuilders/blob/main/src/services/chat_service.py#L9) and somewhat follows code given in tutorials. The flow for this usage would involve the frontend requesting to use chat, which would cause the backend to prompt the Claude API as shown above.
 
-Most of this functionality is captured by the Outfit Generation service, which we have outlined below.
-**Outfit Generation Service:**
-- Uses **Claude Haiku 4.5** model (`claude-haiku-4-5-20251001`) for fast, cost-effective responses
-- Implements **tool calling** with `tool_choice: {"type": "any"}` to allow Claude to use tools as needed
-- System prompt includes wardrobe data (all available garments with attributes) and user context (occasion, preferences, mood)
+### Gemini
+We use Gemini API for avatar generation. This includes the initial generation of an avatar as well as putting clothes on the avatar. We are able to generate avatars and previews of avatars using wardrobe data, avatar data, and images of the user. The system uses the Gemini Nano Banana model to generate user avatars. Avatars are produced by supplying the model with a user-provided image along with a structured [prompt](https://github.com/a-adhya/TheBuilders/blob/main/src/services/avatar_service.py#L60) that guides the model to create consistent avatar outputs. To generate clothing try-on previews, the application provides the previously created avatar and a formatted [prompt](https://github.com/a-adhya/TheBuilders/blob/main/src/services/avatar_service.py#L127-L165) describing the clothing items to be applied. Because of cost constraints, the model is not given actual images of the clothing; using a model capable of image-based clothing conditioning would have cost approximately fifty cents per request, making it impractical for our current workflow.
 
-### Gemini API
-- Generates user avatars and previews of avatars wearing outfits using:
-  - Wardrobe data
-  - Avatar data
-
- Most of this functionality is captured by the Avatar Service, which we have outlined below.
-**Avatar Service:**
-- Uses Gemini Nano Banana model for creating avatars.
-- We create avatars by providing the model with an image of the user and a formatted prompt to ensure consistent avatar output
-- We create previews of users trying on clothes by providing the model with the avatar from above and a formatted prompt to describe the clothing items to put on the avatar. Due to cost limitations, we were not able to provide the model with images of the clothes; the model with such capabilities would have been 50 cents per request.
-
-
----
-## Data and Control Flow
-
-### 1. Wardrobe Management
-
-User adds clothing via form → Controller → Database stores item.
-
-#### Detailed Flow:
-
-1. User fills form (name, category, material, color) or uploads image
-2. If image uploaded: `/classify` endpoint processes image → CV returns category/color → Form auto-populated
-3. User submits → `POST /garments` → API validates (color hex, required fields) → `GarmentService.create()`
-4. Service generates image URL path → Image uploaded to MinIO via `PUT` request
-5. Garment record created in MySQL with image URL → Response returned to frontend
-
----
-
-### 2. Image Upload and Labeling
-
-User uploads image → Controller → CV module processes → Labels returned and stored in Database.
-
-#### Detailed Flow:
-
-1. User selects image in iOS app → Image converted to JPEG (80% quality)
-2. `POST /classify` with image data (multipart/form-data)
-3. `ClothingClassificationService.classify_image()` called
-4. YOLOv8 type detection model runs → Bounding boxes extracted
-5. Color classification runs on detected regions → Results aggregated
-6. Response: `{category: "Tops", category_confidence: 0.95, color: "#808080", color_confidence: 0.87, success: true}`
-7. Frontend uses results to pre-fill garment creation form
-
----
-
-### 3. Outfit Recommendation
-
-User requests recommendation → Controller pulls wardrobe data from Database → Agentic AI adds weather/location/events → Claude API generates outfit → Controller sends result back to frontend.
-
-#### Detailed Flow:
-
-1. User fills context form (occasion, preferences, mood) → `POST /generate/{user_id}`
-2. Backend queries database: `GET /garments/{user_id}` → Returns all user's garments
-3. `OutfitGeneratorService.generate_outfit()` called with wardrobe + context
-4. Initial message sent to Claude with tools: `get_location`, `get_weather`, `print_outfit_garments`
-5. **Agentic Loop Begins:**
-   - Claude may call `get_location` → iOS gets GPS → Returns coordinates
-   - Backend receives coordinates → Calls `get_weather` tool → Fetches from Open-Meteo API
-   - Weather data returned to Claude → Claude analyzes wardrobe + weather + context
-   - Claude calls `print_outfit_garments` with garment IDs → Loop ends
-6. Backend matches garment IDs to actual `GarmentResponse` objects
-7. Response: `{response_type: "garments", garments: [GarmentDTO...]}`
-8. Frontend converts DTOs to `Outfit` model (top, bottom, shoes, accessories) → Displays to user
-
----
-
-### 4. Feedback on Outfit
-
-User uploads outfit photo → Controller forwards to Claude → Claude provides feedback → Controller returns response to frontend.
-
-#### Detailed Flow:
-
-1. User uploads outfit image(s) in chat → Images uploaded to MinIO → URLs generated
-2. `POST /chat` with conversation history + image URLs
-3. `ChatService.generate_response()` formats messages for Claude
-4. Images included as content blocks: `{type: "image", source: {type: "url", url: "..."}}`
-5. Claude analyzes outfit photo + conversation context → Generates fashion advice
-6. Response text returned → Displayed in chat bubble
 ---
 
 ## Third-Party SDKs and Tools
