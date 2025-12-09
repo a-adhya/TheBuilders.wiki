@@ -7,8 +7,8 @@ This document lists all **third-party tools, libraries, SDKs, and APIs** directl
 
 The front-end is implemented in **Swift** for iOS, leveraging the following Apple frameworks:
 
-* [SwiftUI](https://developer.apple.com/xcode/swiftui/)] – UI framework for building declarative iOS interfaces.
-* [PhotoKit](https://developer.apple.com/documentation/photokit/)] – Framework for accessing and managing photo and video assets.
+* [SwiftUI](https://developer.apple.com/xcode/swiftui/) – UI framework for building declarative iOS interfaces.
+* [PhotoKit](https://developer.apple.com/documentation/photokit/) – Framework for accessing and managing photo and video assets.
 * [File System](https://developer.apple.com/documentation/foundation/filemanager/)– Provides APIs for file and directory management.
 * [CoreLocation](https://developer.apple.com/documentation/corelocation/) – Framework for obtaining geographic location and heading information.
 
@@ -21,18 +21,18 @@ Users may run the frontend by using XCode as they would for all other tutorials 
 ### Dependencies
 The backend depends on the following third party libraries/softwares:
 
-1. [FastAPI](https://fastapi.tiangolo.com/) - Python web framework for building APIs
+1. [FastAPI](https://fastapi.tiangolo.com/) - We use this Python web framework for building APIs
 
-2. [UVICorn](https://uvicorn.dev/) - An ASGI web server implementation, which serves our FastAPI application
+2. [UVICorn](https://uvicorn.dev/) - We need something to actually serve the API we build. To do this, we elected to use UVICorn, which is an ASGI web server implementation that will host the FastAPI server
 
-3. [MySQL](https://www.mysql.com/) - Our structured storage of choice
+3. [MySQL](https://www.mysql.com/) - Our structured storage of choice. This will run locally in a docker container.
 
-4. [MiniIO](https://github.com/minio/minio) - Our blob storage of choice
+4. [MiniIO](https://github.com/minio/minio) - Our blob storage of choice. This will also run locally in a docker container.
 
 
 ### Running the backend
 
-You must have the following installed: Homebrew ([install](https://brew.sh/)), Docker ([install](https://docs.docker.com/desktop/setup/install/mac-install/)), and Poetry ([install](https://python-poetry.org/docs/#installation)). In this project we use poetry to manage python packages / environments across different work spaces.
+You must have the following installed: Homebrew ([install](https://brew.sh/)), Docker ([install](https://docs.docker.com/desktop/setup/install/mac-install/)), and Poetry ([install](https://python-poetry.org/docs/#installation)). In this project we use poetry to manage python packages / environments across different work spaces. If you do not have any of these tools installed, please follow the install links provided.
 
 After ensuring you have the above software installed, run the following steps:
 
