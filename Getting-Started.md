@@ -7,10 +7,10 @@ This document lists all **third-party tools, libraries, SDKs, and APIs** directl
 
 The front-end is implemented in **Swift** for iOS, leveraging the following Apple frameworks:
 
-* **[[SwiftUI](https://developer.apple.com/xcode/swiftui/)](https://developer.apple.com/xcode/swiftui/)** – UI framework for building declarative iOS interfaces.
-* **[[PhotoKit](https://developer.apple.com/documentation/photokit/)](https://developer.apple.com/documentation/photokit/)** – Framework for accessing and managing photo and video assets.
-* **[[File System](https://developer.apple.com/documentation/foundation/filemanager/)](https://developer.apple.com/documentation/foundation/filemanager/)** – Provides APIs for file and directory management.
-* **[[CoreLocation](https://developer.apple.com/documentation/corelocation/)](https://developer.apple.com/documentation/corelocation/)** – Framework for obtaining geographic location and heading information.
+* **[SwiftUI](https://developer.apple.com/xcode/swiftui/)](https://developer.apple.com/xcode/swiftui/)** – UI framework for building declarative iOS interfaces.
+* **[PhotoKit](https://developer.apple.com/documentation/photokit/)](https://developer.apple.com/documentation/photokit/)** – Framework for accessing and managing photo and video assets.
+* **[File System](https://developer.apple.com/documentation/foundation/filemanager/)](https://developer.apple.com/documentation/foundation/filemanager/)** – Provides APIs for file and directory management.
+* **[CoreLocation](https://developer.apple.com/documentation/corelocation/)](https://developer.apple.com/documentation/corelocation/)** – Framework for obtaining geographic location and heading information.
 
 Users may run the frontend by using XCode as they would for all other tutorials / swift projects shown in this course.
 
