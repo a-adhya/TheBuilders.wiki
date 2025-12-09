@@ -97,11 +97,8 @@ The Agentic AI module implements a **tool-calling loop** that allows Claude to r
 - `OutfitGenerationResult` enum: `.garments([GarmentDTO])` or `.toolRequest(messages, toolName)`
 - Location permission handled via `NSLocationWhenInUseUsageDescription` in Info.plist
 - Tool results formatted as JSON strings for Anthropic API compatibility
-
 - [Agentic Loop Implementation](https://github.com/a-adhya/TheBuilders/blob/c840f6ad0071cad50503b3a8e0f26efdac29714d/ios/The%20Builders/OutfitGeneratorView.swift#L224-L290) - Frontend agentic loop with tool request handling
-
 - [Tool Result Formatting](https://github.com/a-adhya/TheBuilders/blob/c840f6ad0071cad50503b3a8e0f26efdac29714d/ios/The%20Builders/OutfitGenerationHelper.swift#L7-L66) - Helper functions for formatting location tool results
-
 - [Backend Agentic Loop](https://github.com/a-adhya/TheBuilders/blob/c840f6ad0071cad50503b3a8e0f26efdac29714d/src/services/outfit_generator_service.py#L182-L298) - Backend tool execution and loop management
 
 **Benefits:**
