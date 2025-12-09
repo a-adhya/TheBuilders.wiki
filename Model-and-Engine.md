@@ -2,7 +2,7 @@
 <img width="598" height="632" alt="Screenshot 2025-09-30 at 5 22 14 PM" src="https://github.com/user-attachments/assets/8f5d3855-7d60-4e7f-8c2c-63c46b5c85ea" />
 
 # Engine Architecture
-<img width="920" height="701" alt="Screenshot 2025-12-08 at 5 34 38 PM" src="https://github.com/user-attachments/assets/cd90431a-a029-44dd-a7c3-bff90dd7067d" />
+<img width="410" height="201" alt="Screenshot 2025-12-08 at 5 34 38 PM" src="https://github.com/user-attachments/assets/cd90431a-a029-44dd-a7c3-bff90dd7067d" />
 
 
 # Model and Engine Architecture
