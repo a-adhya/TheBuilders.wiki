@@ -2,7 +2,7 @@
 <img width="598" height="632" alt="Screenshot 2025-09-30 at 5 22 14 PM" src="https://github.com/user-attachments/assets/8f5d3855-7d60-4e7f-8c2c-63c46b5c85ea" />
 
 # Engine Architecture
-<img width="410" height="201" alt="Screenshot 2025-12-08 at 5 34 38 PM" src="https://github.com/user-attachments/assets/cd90431a-a029-44dd-a7c3-bff90dd7067d" />
+<img width="920" height="701" alt="Screenshot 2025-12-08 at 5 34 38 PM" src="https://github.com/user-attachments/assets/f08b0b9c-e76f-4bc1-9957-28cae9f2d162" />
 
 
 # Model and Engine Architecture
@@ -104,7 +104,7 @@ We use Claude to allow users to interact with a chat bot. Most of this functiona
 
 ### Gemini
 We use Gemini API for avatar generation. This includes the initial generation of an avatar as well as putting clothes on the avatar. We are able to generate avatars and previews of avatars using wardrobe data, avatar data, and images of the user. The system uses the Gemini Nano Banana model to generate user avatars. Avatars are produced by supplying the model with a user-provided image along with a structured [prompt](https://github.com/a-adhya/TheBuilders/blob/main/src/services/avatar_service.py#L60) that guides the model to create consistent avatar outputs. An example of this can be seen below
-<img width="1028" height="575" alt="Screenshot 2025-11-24 at 8 04 01 PM" src="https://github.com/user-attachments/assets/e09836b6-8558-4eb1-b7ae-71bdbaefc61f" />
+<img width="528" height="75" alt="Screenshot 2025-11-24 at 8 04 01 PM" src="https://github.com/user-attachments/assets/e09836b6-8558-4eb1-b7ae-71bdbaefc61f" />
 
 To generate clothing try-on previews, the application provides the previously created avatar and a formatted [prompt](https://github.com/a-adhya/TheBuilders/blob/main/src/services/avatar_service.py#L127-L165) describing the clothing items to be applied. Because of cost constraints, the model is not given actual images of the clothing; using a model capable of image-based clothing conditioning would have cost approximately fifty cents per request, making it impractical for our current workflow.
 
