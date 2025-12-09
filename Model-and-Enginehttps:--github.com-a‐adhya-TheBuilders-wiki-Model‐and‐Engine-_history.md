@@ -103,7 +103,8 @@ We use Claude for both agentic workflows and general LLM usage. The Agentic sect
 We use Claude to allow users to interact with a chat bot. Most of this functionality is captured in the [Chat Service](https://github.com/a-adhya/TheBuilders/blob/main/src/services/chat_service.py#L9) and somewhat follows code given in tutorials. The flow for this usage would involve the frontend requesting to use chat, which would cause the backend to prompt the Claude API as shown above.
 
 ### Gemini
-We use Gemini API for avatar generation. This includes the initial generation of an avatar as well as putting clothes on the avatar. We are able to generate avatars and previews of avatars using wardrobe data, avatar data, and images of the user. The system uses the Gemini Nano Banana model to generate user avatars. Avatars are produced by supplying the model with a user-provided image along with a structured [prompt](https://github.com/a-adhya/TheBuilders/blob/main/src/services/avatar_service.py#L60) that guides the model to create consistent avatar outputs. An example of this can be seen below
+We use Gemini API for avatar generation. This includes the initial generation of an avatar as well as putting clothes on the avatar. We are able to generate avatars and previews of avatars using wardrobe data, avatar data, and images of the user. The system uses the Gemini Nano Banana model to generate user avatars. Avatars are produced by supplying the model with a user-provided image along with a structured [prompt](https://github.com/a-adhya/TheBuilders/blob/main/src/services/avatar_service.py#L60) that guides the model to create consistent avatar outputs. An example of this can be seen below:
+
 <img width="524" height="280" alt="Screenshot 2025-11-24 at 8 04 01 PM" src="https://github.com/user-attachments/assets/e05c622d-12a6-4148-b298-2756041f0fc7" />
 
 
