@@ -12,6 +12,8 @@ The front-end is implemented in **Swift** for iOS, leveraging the following Appl
 * **[[File System](https://developer.apple.com/documentation/foundation/filemanager/)](https://developer.apple.com/documentation/foundation/filemanager/)** – Provides APIs for file and directory management.
 * **[[CoreLocation](https://developer.apple.com/documentation/corelocation/)](https://developer.apple.com/documentation/corelocation/)** – Framework for obtaining geographic location and heading information.
 
+Users may run the frontend by using XCode as they would for all other tutorials / swift projects shown in this course.
+
 ---
 
 ## Back-End
@@ -30,15 +32,15 @@ The backend depends on the following third party libraries/softwares:
 
 ### Running the backend
 
-You must have the following installed: Homebrew, Docker, and Poetry (a python package manager).
+You must have the following installed: Homebrew ([install](https://brew.sh/)), Docker ([install](https://docs.docker.com/desktop/setup/install/mac-install/)), and Poetry ([install](https://python-poetry.org/docs/#installation)). In this project we use poetry to manage python packages / environments across different work spaces.
 
 After ensuring you have the above software installed, run the following steps:
 
-1. Launch a local MySQL instance to run the database. To do this, open Docker Desktop so your docker Daemon is running. Then, run the following command from the root of the repository.
+1. Launch docker containers to run the MySQL and blob storage. To do this, open Docker Desktop so your docker Daemon is running. Then, run the following command from the root of the repository.
 
 > `docker-compose up -d`
 
-You should now have a local MySQL instance running. 
+You should now have two containers running -- one for MySQL and one for blob storage. 
 
 2. Set up your python packages. This ensures your Python has all the packages necessary to run the API Server. From the root of the repository, run the following commands
 
