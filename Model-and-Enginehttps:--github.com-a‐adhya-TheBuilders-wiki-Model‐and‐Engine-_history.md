@@ -104,7 +104,8 @@ We use Claude to allow users to interact with a chat bot. Most of this functiona
 
 ### Gemini
 We use Gemini API for avatar generation. This includes the initial generation of an avatar as well as putting clothes on the avatar. We are able to generate avatars and previews of avatars using wardrobe data, avatar data, and images of the user. The system uses the Gemini Nano Banana model to generate user avatars. Avatars are produced by supplying the model with a user-provided image along with a structured [prompt](https://github.com/a-adhya/TheBuilders/blob/main/src/services/avatar_service.py#L60) that guides the model to create consistent avatar outputs. An example of this can be seen below
-<img width="528" height="75" alt="Screenshot 2025-11-24 at 8 04 01 PM" src="https://github.com/user-attachments/assets/e09836b6-8558-4eb1-b7ae-71bdbaefc61f" />
+<img width="524" height="280" alt="Screenshot 2025-11-24 at 8 04 01 PM" src="https://github.com/user-attachments/assets/e05c622d-12a6-4148-b298-2756041f0fc7" />
+
 
 To generate clothing try-on previews, the application provides the previously created avatar and a formatted [prompt](https://github.com/a-adhya/TheBuilders/blob/main/src/services/avatar_service.py#L127-L165) describing the clothing items to be applied. Because of cost constraints, the model is not given actual images of the clothing; using a model capable of image-based clothing conditioning would have cost approximately fifty cents per request, making it impractical for our current workflow.
 
