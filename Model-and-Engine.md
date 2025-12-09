@@ -21,7 +21,7 @@ The first database we use is MySQL 8.0, serviced via a docker container. Within 
 We also use a local blob storage called MiniIO (an S3-compatible object storage) also being serviced via docker containers. Within this blob storage, we have two buckets: `images` (for garment photos) and `avatars` (for user avatar images). Within each of these buckets, images are stored under normalized paths, determined by the backend service.
 
 We use these databases at various flows throughout our app. We have outlined these flows below.
-- **Garment Creation**: The backend receives the request. From there, it persists the clothing attributes, such as category, name, and the generated image URL to the MySQL database ([code](https://github.com/a-adhya/TheBuilders/blob/main/src/services/garment_service.py#L30-L53)). The [frontend](https://github.com/a-adhya/TheBuilders/blob/main/ios/The%20Builders/S3UploadService.swift#L42-L74) uses this generated image url to upload the image of the garment to the blob storage. This flow can seem a bit odd at first. Why don't we send the image bytes to the backend? We chose to not send bytes to the backend to avoid unnecessary client traffic; there is no reason to send all these bytes to the backend to simply resend them to blob storage. It makes more sense to just directly upload the bytes to blob storage from the frontend!
+- **Garment Creation**: The backend receives the request. From there, it persists the clothing attributes, such as category, name, and the generated image URL to the MySQL database ([Code](https://github.com/a-adhya/TheBuilders/blob/main/src/services/garment_service.py#L30-L53)). The [frontend](https://github.com/a-adhya/TheBuilders/blob/main/ios/The%20Builders/S3UploadService.swift#L42-L74) uses this generated image url to upload the image of the garment to the blob storage. This flow can seem a bit odd at first. Why don't we send the image bytes to the backend? We chose to not send bytes to the backend to avoid unnecessary client traffic; there is no reason to send all these bytes to the backend to simply resend them to blob storage. It makes more sense to just directly upload the bytes to blob storage from the frontend!
 - **Garment Read/Update/Delete**: The backend receives the request and performs the corresponding operation to the MySQL database ([CRUD Operations](https://github.com/a-adhya/TheBuilders/blob/main/src/services/garment_service.py#L55-L132))
 - **Image Retrieval**: Since only the backend knows where clothing is stored, the frontend must use the image url stored in the MySQL database to interact with MinIO. Once it has this url, the frontend directly interacts with MinIO. ([Code](https://github.com/a-adhya/TheBuilders/blob/main/ios/The%20Builders/ClothingItemCard.swift#L81-L101))
 
@@ -29,31 +29,19 @@ We use these databases at various flows throughout our app. We have outlined the
 
 ### 2. Image Processing / Computer Vision Module
 
-- Handles preprocessing of uploaded images.
-- Uses **YOLOv8** to detect and classify clothing items.
-- Writes labeled results back into the Database.
+When users upload images, we give them the option of labelling their clothing using CV. In this process, we first [preprocess](https://github.com/a-adhya/TheBuilders/blob/main/src/services/classification_service.py#L91-L112) the uploaded images. Once we have preprocessed these images, we pass the data to two specialized models trained on clothing data. We outline these models in detail below.
 
-#### Implementation Details
-
+#### Model Details
 The CV module uses **Ultralytics YOLOv8** with two specialized models:
 
 1. **Clothing Type Detection Model** (`yolov8n_clothing_type_object_detection.pt`)
-   - Object detection model that identifies clothing items in images
-   - Returns bounding boxes and class predictions for clothing categories (shirt, pants, shoes, etc.)
-   - Categories mapped to internal enum: SHIRT, TSHIRT, JACKET, SWEATER, JEANS, PANTS, SHORTS, SHOES, ACCESSORY
+This model optimized for identifying clothing items within images. For each detected object, the model outputs a bounding box and an associated class prediction. These class labels are then mapped to the app’s internal clothing enum, which includes the following categories: SHIRT, TSHIRT, JACKET, SWEATER, JEANS, PANTS, SHORTS, SHOES, and ACCESSORY.
 
 2. **Color Classification Model** (`yolov8n_color_custom_classification_best.pt`)
-   - Classification model that determines the dominant color of clothing items
-   - Takes cropped regions from type detection as input
-   - Returns color predictions as hex color codes
+The application includes a classification model responsible for determining the dominant color of each detected clothing item. It operates on the cropped image regions produced by the clothing type detection stage and outputs a predicted color for each item, represented as a hexadecimal color code.
 
-**Processing Pipeline:**
-1. Image upload received via `/classify` endpoint
-2. Image preprocessed (resized, normalized) for YOLO inference
-3. Type detection runs first to identify clothing items and extract bounding boxes
-4. For each detected item, color classification runs on the cropped region
-5. Results returned as JSON: `{category, category_confidence, color, color_confidence, success, error}`
-6. Frontend uses these results to auto-populate garment creation forms
+As stated earlier, this functionality is relied upon when users are uploading clothing items. We have provided a detailed flow of this below.
+**Garment Labeling:** First, the frontend sends a request to the backend to label a given image. First, we preprocess the image as described above. Then, we run our [type detection model](https://github.com/a-adhya/TheBuilders/blob/main/src/services/classification_service.py#L118-L163) to determine what kind of clothing item it is. We then run our [color detection model](https://github.com/a-adhya/TheBuilders/blob/main/src/services/classification_service.py#L165-L206).  These results are then returned in JSON format and used by the frontend to auto-populate garment creation forms.
 
 ---
 
